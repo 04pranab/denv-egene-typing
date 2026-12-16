@@ -1,6 +1,6 @@
 # World pipeline
 
-[![Dataset](https://img.shields.io/badge/dataset-Non--India%20global-2364AA)](README.md) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Pipeline](https://img.shields.io/badge/pipeline-DENV%20E--gene-blue)](../TECHNICAL_REPORT.md)
+[![Dataset](https://img.shields.io/badge/dataset-Non--India%20global-2364AA)](README.md) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Pipeline](https://img.shields.io/badge/pipeline-DENV%20E--gene-blue)](../TECHNICAL_REPORT.md) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25268084.svg)](https://doi.org/10.5281/zenodo.25268084)
 
 This directory contains the non-India complete E-gene serotyping workflow and associated cross-dataset, robustness, negative-control, mosaic and genotype/lineage analyses. Run notebooks from this directory.
 
