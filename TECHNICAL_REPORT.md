@@ -1,5 +1,7 @@
 # Technical Report: Dengue Virus E-Gene Typing, Abstention and Genotype/Lineage Evaluation
 
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/04pranab/denv-egene-typing/releases) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-orange?logo=jupyter&logoColor=white)](https://jupyter.org/) [![Research](https://img.shields.io/badge/status-research%20prototype-informational)](TECHNICAL_REPORT.md)
+
 **Repository:** 04pranab/denv-egene-typing  
 **Status:** Research prototype with executed notebooks and saved result artefacts  
 **DOI:** Not yet assigned  
