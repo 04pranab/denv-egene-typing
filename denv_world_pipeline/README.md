@@ -1,67 +1,79 @@
 # World pipeline
 
-Complete E-gene typing for dengue sequences from all countries except India: serotype, genotype and lineage, with group-level evaluation and rules for declining unreliable input. Notebooks 01 to 10, run from inside this folder.
+This directory contains the non-India complete E-gene serotyping workflow and associated cross-dataset, robustness, negative-control, mosaic and genotype/lineage analyses. Run notebooks from this directory.
 
-The code is identical to `../denv_india_pipeline/`. The only differences are the dataset switch in notebook 01 (`DATASET = "world"`), the input data, the notebook numbering, and the absence of the forecasting notebook.
+## Scope and workflow
 
-## Notebooks
+The serotype collection is built from GISAID EpiArbo records after removing records from India. The target is the complete dengue envelope (E) gene: 1,485 bp for DENV-1, DENV-2 and DENV-4, and 1,479 bp for DENV-3. Inputs are padded to 1,485 positions.
 
-| # | Notebook | What it does | Main outputs in `results/` |
-|---|---|---|---|
-| 01 | `01_preprocessing.ipynb` | Pools GISAID world records (Indian records removed), audits serotype labels, cuts the exact complete E gene, removes exact copies, groups at 99% identity, caps 20 distinct sequences per group, splits whole groups 70/15/15, and exports every distinct sequence for the India model | `data/processed/data_accounting.csv`, `data/processed/for_india_model/` |
-| 02 | `02_vqvae_generation.ipynb` | VQ-VAE that compresses each E gene to about 370 codes; exploratory sequence generator | `generated_*`, `tsne_vqvae_codebook.png` |
-| 03 | `03_classifier_transformer.ipynb` | Transformer ensemble (3 seeds), temperature scaling, refusal rule, held-out test, temporal hold-out, lookup and 5-mer baselines, stress tests | `classifier_eval_report.json`, `confusion_and_roc_test.png`, `stress_tests.png` |
-| 04 | `04_ablation_study.ipynb` | 16-variant ablation, baselines on hard tests, learning curve, ensemble size, parts of the refusal rule | `ablation/` |
-| 05 | `05_cross_dataset_and_grouped_cv.ipynb` | Tests the saved world model on Indian sequences without retraining, and pooled grouped 5-fold cross-validation | `cross_dataset_and_cv_report.json`, `grouped_cv.png` |
-| 06 | `06_refusal_sensitivity_and_realistic_damage.ipynb` | 75-setting grid over the refusal thresholds, ambiguous bases, fragments, clipped ends, a combined damage case | `refusal_threshold_grid.*`, `realistic_degradation.*` |
-| 07 | `07_negative_controls_and_leave_one_group_out.ipynb` | Real envelope genes of eight other viruses fed to the ensemble; leave-one-country-out testing | `negative_controls_*.csv`, `leave_one_group_out.*` |
-| 08 | `08_mosaic_check_for_refusal_rule.ipynb` | Window-wise mosaic check, tuned on validation chimeras and tested once on test chimeras; cost on real sequences | `mosaic_*.csv`, `mosaic_check.png` |
-| 09 | `09_genotype_and_lineage_assignment.ipynb` | Matches this folder's sequences to the public designations. Too few match (GISAID records are almost absent from the table), so it stops with a message | `lineage_report.json` |
-| 10 | `10_genotype_and_lineage_diverse_genbank.ipynb` | Genotype and lineage on a diverse set of GenBank sequences from 96 countries. **Run once**: the copy in the India folder is identical | `lineage_*` |
+The workflow performs reference-guided extraction and label auditing, exact duplicate removal, 99%-identity grouping, a maximum of 20 retained sequences per group and a 70/15/15 group-level split. A VQ-VAE produces 371 discrete codes per E gene; a three-member Transformer ensemble predicts the four serotypes. Nearest-neighbour and k-mer baselines are retained as essential comparators.
 
-### Numbering note
+## Notebook guide
 
-The notebook text refers to the numbering of the India folder. Here the files are numbered one lower from the ablation onward, because there is no forecasting notebook.
-
-| In the notebook text | File in this folder |
+| Notebook | Purpose |
 |---|---|
-| notebook 05 (ablation) | `04_ablation_study.ipynb` |
-| notebook 06 (cross-dataset) | `05_cross_dataset_and_grouped_cv.ipynb` |
-| notebook 07 (refusal sensitivity) | `06_refusal_sensitivity_and_realistic_damage.ipynb` |
-| notebook 08 (controls, leave-one-group-out) | `07_negative_controls_and_leave_one_group_out.ipynb` |
-| notebook 09 (mosaic check) | `08_mosaic_check_for_refusal_rule.ipynb` |
-| notebook 10 (genotype, lineage) | `09_genotype_and_lineage_assignment.ipynb` |
-| notebook 11 (diverse GenBank) | `10_genotype_and_lineage_diverse_genbank.ipynb` |
+| 01_preprocessing.ipynb | Load global GISAID data, remove India records, audit labels, extract complete E genes, deduplicate, cluster and split groups |
+| 02_vqvae_generation.ipynb | Train the VQ-VAE representation and generate exploratory synthetic candidates |
+| 03_classifier_transformer.ipynb | Train/calibrate the serotype ensemble, compare baselines and evaluate held-out/temporal tests |
+| 04_ablation_study.ipynb | Compare 16 model/training variants and harder synthetic tests |
+| 05_cross_dataset_and_grouped_cv.ipynb | Evaluate world-to-India transfer and five-fold grouped cross-validation |
+| 06_refusal_sensitivity_and_realistic_damage.ipynb | Evaluate threshold sensitivity and damaged/partial sequences |
+| 07_negative_controls_and_leave_one_group_out.ipynb | Test non-dengue envelope controls and hold out countries |
+| 08_mosaic_check_for_refusal_rule.ipynb | Evaluate the sliding-window mosaic screen |
+| 09_genotype_and_lineage_assignment.ipynb | Attempt matching the world GISAID set to public designations; label coverage is limited |
+| 10_genotype_and_lineage_diverse_genbank.ipynb | Build and evaluate the diverse GenBank genotype/lineage collection; shared with the India pipeline |
 
-Run 01, 02, 03 first, in order. The later notebooks need the outputs of 01 to 03. Notebook 05 needs the India folder to sit next to this one, with notebook 01 run in both.
+Run notebooks 01, 02 and 03 first. Later notebooks depend on their outputs. Notebook 05 requires the sibling India pipeline to be preprocessed. Notebook 10 downloads GenBank records in resumable batches; run the shared analysis once. Notebook numbering differs from the India pipeline because this folder has no epidemiological forecasting notebook.
 
-## Data this folder expects
+## Expected inputs
 
-```
+~~~text
 data/raw/
-  gisaid_world/        GISAID EpiArbo downloads, any file names, sub-folders allowed
-  reference/           the four RefSeq GenBank records (included in the repository)
-```
+  gisaid_world/   GISAID EpiArbo FASTA files from outside India
+  reference/      Four RefSeq GenBank records (included)
+~~~
 
-Folders created by the notebooks: `data/raw/controls/`, `data/raw/lineages/`, `data/raw/lineage_genbank/`, `data/processed/`, `models/`, `generated/`, `results/`.
+Records from India are removed automatically during preprocessing. GISAID input files and derived sequence arrays are intentionally excluded from version control. Obtain files through your own authorised GISAID access and follow current data-use and acknowledgement requirements. NCBI downloads require Bio.Entrez.email to be set to your own contact address.
 
-Records from India that appear in the world files are removed automatically; they belong to the India folder. After notebook 01, copy `data/processed/for_india_model/*` into `../denv_india_pipeline/data/processed/` for the external test of the India model.
-
-GISAID sequences and everything derived from them are not stored in the repository (see `.gitignore`).
-
-## Runtime and requirements
-
-Python 3.10 or newer with `torch`, `numpy`, `pandas`, `scipy`, `scikit-learn`, `biopython` and `matplotlib`. A GPU is used when present. Notebook 01 is CPU-bound (E-gene extraction for tens of thousands of sequences takes 10 to 20 minutes). Set `Entrez.email` in the notebooks that download from NCBI (07 and 10).
-
-## Key numbers from this folder
+## Recorded dataset and results
 
 | Quantity | Value |
-|---|---|
-| Records read / complete E genes / distinct sequences | 69,656 / 52,137 / 29,467 (135 countries) |
-| Sequences after the cap per group | 8,852 in 1,763 groups (train 6,152, validation 1,351, test 1,349) |
-| Test accuracy, held-out groups | 1,349/1,349 |
-| World model on 1,121 Indian sequences | 0 errors |
-| Grouped 5-fold cross-validation | no error for the Transformer; exact 95% upper bound 0.17% per group |
-| Leave-one-country-out (10 countries, 5,668 sequences) | 0 errors for the Transformer, 4-mer and lookup models; upper bound 0.05% |
-| Real non-dengue controls answered by the full rule | 0 of 317 |
-| Chimeras with at least 20% foreign sequence answered | 0 of 22,400 with the mosaic check |
+|---|---:|
+| GISAID records downloaded | 69,656 |
+| India records excluded | 7,211 |
+| Labelled records entering processing | 62,410 |
+| Complete E genes | 52,137 |
+| Distinct complete E genes before group cap | 29,467 |
+| Final sequences after group cap | 8,852 |
+| 99%-identity groups | 1,763 |
+| Train / validation / test | 6,152 / 1,351 / 1,349 |
+| Held-out serotype test | 1,349/1,349 correct |
+| World model on India sequences | 1,121/1,121 correct |
+| Grouped five-fold VQ evaluation | 0 errors across 1,763 groups |
+| Non-dengue envelope controls answered by full rule | 0/317 |
+| Synthetic chimeras with at least 20% foreign sequence declined by mosaic rule | 22,400 |
+
+Nearest-neighbour lookup matches the reported serotype performance. The world combined-damage experiment includes one accepted wrong answer, so the refusal mechanism is not fail-safe.
+
+## Runtime and dependencies
+
+Python 3.10 or newer; PyTorch, NumPy, pandas, SciPy, scikit-learn, Biopython, Matplotlib and Jupyter. CUDA is optional. Preprocessing is CPU-intensive because it extracts E genes from tens of thousands of sequences. The recorded model runs used an NVIDIA RTX 3050 Laptop GPU.
+
+~~~bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch numpy pandas scipy scikit-learn biopython matplotlib jupyter
+jupyter lab
+~~~
+
+Open Jupyter from this directory and preserve notebook order/settings for reproducibility. Keep this folder beside denv_india_pipeline/. Full methodology, results and limitations are in the repository-level [technical report](../TECHNICAL_REPORT.md).
+
+## Limitations
+
+- Research prototype only; not a clinical diagnostic.
+- Complete E-gene scope; short amplicons and other genomic regions are not established use cases.
+- GISAID data and trained weights are not redistributed.
+- Zero observed errors do not establish zero population error.
+- One wrong answer is accepted in the combined world damage test.
+- Synthetic mosaic tests do not establish comprehensive natural recombination detection.
+- Fine-grained genotype/lineage Transformer results are poor relative to nearest-neighbour lookup.
