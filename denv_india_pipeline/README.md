@@ -1,10 +1,10 @@
 # India pipeline
 
-[![Dataset](https://img.shields.io/badge/dataset-India-138A72)](README.md) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Pipeline](https://img.shields.io/badge/pipeline-DENV%20E--gene-blue)](../TECHNICAL_REPORT.md)
+[![Dataset](https://img.shields.io/badge/dataset-India-138A72)](README.md) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25268542.svg)](https://doi.org/10.5281/zenodo.25268542) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Pipeline](https://img.shields.io/badge/pipeline-DENV%20E--gene-blue)](../TECHNICAL_REPORT.md)
 
 This directory contains the India-specific complete E-gene serotyping workflow, robustness experiments, India epidemiological context analysis and shared GenBank genotype/lineage evaluation. Run notebooks from this directory.
 
-**Project author:** [Om Pranab Mohanty](https://orcid.org/0009-0002-1773-971X)
+**Project author:** [Om Pranab Mohanty](https://orcid.org/0009-0002-1773-971X)  \n**Archived release:** [Zenodo DOI: 10.5281/zenodo.25268542](https://doi.org/10.5281/zenodo.25268542)
 
 ## Scope and workflow
 
