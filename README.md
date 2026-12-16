@@ -1,5 +1,7 @@
 # DENV E-gene typing and sequence quality control
 
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/04pranab/denv-egene-typing/releases) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-orange?logo=jupyter&logoColor=white)](https://jupyter.org/) [![Research](https://img.shields.io/badge/status-research%20prototype-informational)](TECHNICAL_REPORT.md)
+
 **Serotype assignment, genotype/lineage exploration and abstention-aware evaluation for complete dengue-virus envelope genes.**
 
 [India pipeline](denv_india_pipeline/README.md) · [World pipeline](denv_world_pipeline/README.md) · [Full technical report](TECHNICAL_REPORT.md)
@@ -42,43 +44,9 @@ This repository evaluates sequence-based dengue virus (DENV) typing from the com
 
 The world preprocessing report records 69,656 downloaded records, including 7,211 India records excluded from the non-India collection. The final modelling sets use a 99%-identity grouping procedure, a maximum of 20 retained distinct sequences per group and group-level 70/15/15 train/validation/test splits.
 
-## Selected figures
+## Figures and visual results
 
-### India pipeline
-
-![India serotype classifier evaluation](denv_india_pipeline/results/confusion_and_roc_test.png)
-
-![India grouped cross-validation](denv_india_pipeline/results/grouped_cv.png)
-
-![India identity gap](denv_india_pipeline/results/identity_gap.png)
-
-![India mosaic quality-control experiment](denv_india_pipeline/results/mosaic_check.png)
-
-![India realistic degradation experiment](denv_india_pipeline/results/realistic_degradation.png)
-
-![India ablation hard tests](denv_india_pipeline/results/ablation/ablation_hard_tests.png)
-
-### World pipeline
-
-![World serotype classifier evaluation](denv_world_pipeline/results/confusion_and_roc_test.png)
-
-![World grouped cross-validation](denv_world_pipeline/results/grouped_cv.png)
-
-![World mosaic quality-control experiment](denv_world_pipeline/results/mosaic_check.png)
-
-![World realistic degradation experiment](denv_world_pipeline/results/realistic_degradation.png)
-
-### Representation and fine-grained assignment
-
-![VQ-VAE codebook PCA and usage](denv_india_pipeline/results/pca_and_codebook_usage.png)
-
-![Classifier embedding projection](denv_india_pipeline/results/tsne_classifier_embeddings.png)
-
-![Attention attribution](denv_india_pipeline/results/attention_attribution.png)
-
-![Genotype and lineage confusion](denv_india_pipeline/results/lineage_genotype_confusion.png)
-
-The technical report includes an inventory of all 46 committed PNG figures, including the world-pipeline counterparts and India-only epidemiological figures.
+The complete figure collection is maintained in the [technical report](TECHNICAL_REPORT.md), which embeds all 46 committed PNG figures. Pipeline-specific representative figures are shown in the corresponding [India README](denv_india_pipeline/README.md) and [world README](denv_world_pipeline/README.md). The main README is intentionally kept text-first for a concise project overview.
 
 ## Repository structure
 
