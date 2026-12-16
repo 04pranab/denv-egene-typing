@@ -124,4 +124,12 @@ See [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) for methodology, architecture, da
 
 ## Acknowledgements
 
-We acknowledge the authors, originating laboratories and submitting laboratories who generated and shared sequence records through GISAID and GenBank, and the maintainers of the public reference and nomenclature resources used in this work. Data contributors retain the rights and attribution conditions defined by their respective providers.
+This work was carried out through an academic collaboration involving the **Sri Sathya Sai Institute of Higher Learning (SSSIHL)** and the **Manipal Academy of Higher Education (MAHE)**, through its **Manipal Institute of Virology (MIV)**. The **Center for Excellence in Mathematical Biology (CEMB), SSSIHL**, served as the coordinating centre for the collaboration. We acknowledge **Dr. Krishna Kiran Vamsi Dasu**, Coordinator of CEMB, for coordinating the collaboration and supporting the work.
+
+We gratefully acknowledge **Mr. Prasad Varamballi** and **Mr. Ujwal Shetty** of MIV, MAHE, for their data support and domain-related assistance. The computational modelling and development of the project’s machine-learning framework were undertaken by the student research team at SSSIHL.
+
+**Student research team**
+- **Om Pranab Mohanty** — Fourth-year B.S. (Hons. with Research) student in Mathematical Sciences and Computing, SSSIHL.
+- **Sai Shivam** — Third-year B.S. student in AI and Computational Biology, SSSIHL.
+
+We also acknowledge the authors, originating laboratories and submitting laboratories who generated and shared sequence records through GISAID and GenBank, and the maintainers of the public reference and nomenclature resources used in this work. Data contributors retain the rights and attribution conditions defined by their respective providers.
