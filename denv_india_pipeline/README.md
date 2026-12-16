@@ -50,7 +50,9 @@ GISAID input files and derived sequence arrays are intentionally excluded from v
 | Quantity | Value |
 |---|---:|
 | Labelled input records | 12,387 |
-| Complete E genes | 1,121 |
+| Complete, clean E genes | 6,289 |
+| Distinct sequences after exact deduplication | 2,709 |
+| Final sequences after 20-per-group cap | 1,121 |
 | Final 99%-identity groups | 407 |
 | Train / validation / test | 783 / 169 / 169 |
 | Held-out serotype test | 169/169 correct |
