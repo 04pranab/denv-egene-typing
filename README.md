@@ -1,6 +1,6 @@
 # DENV E-gene typing and sequence quality control
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/04pranab/denv-egene-typing/releases) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-orange?logo=jupyter&logoColor=white)](https://jupyter.org/) [![Research](https://img.shields.io/badge/status-research%20prototype-informational)](TECHNICAL_REPORT.md) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25268084.svg)](https://doi.org/10.5281/zenodo.25268084)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/04pranab/denv-egene-typing/releases) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-orange?logo=jupyter&logoColor=white)](https://jupyter.org/) [![Research](https://img.shields.io/badge/status-research%20prototype-informational)](TECHNICAL_REPORT.md)
 
 **Serotype assignment, genotype/lineage exploration and abstention-aware evaluation for complete dengue-virus envelope genes.**
 
@@ -112,7 +112,7 @@ The saved outputs represent a recorded run. Reproduction requires the correspond
 
 See [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) for methodology, architecture, data accounting, quantitative results, validation design, limitations and all figure references.
 
-The archived project record is available on Zenodo: [10.5281/zenodo.25268084](https://doi.org/10.5281/zenodo.25268084). This DOI identifies the archived research/software record; it does not imply peer review or journal publication. For methods, evaluation details and limitations, cite the accompanying [technical report](TECHNICAL_REPORT.md).
+For methods, evaluation details and limitations, see the accompanying [technical report](TECHNICAL_REPORT.md).
 
 ## Acknowledgements
 
