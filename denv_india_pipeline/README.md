@@ -4,6 +4,8 @@
 
 This directory contains the India-specific complete E-gene serotyping workflow, robustness experiments, India epidemiological context analysis and shared GenBank genotype/lineage evaluation. Run notebooks from this directory.
 
+**Project author:** [Om Pranab Mohanty](https://orcid.org/0009-0002-1773-971X)
+
 ## Scope and workflow
 
 The serotype collection pools India GenBank and GISAID EpiArbo records. The target is the complete dengue envelope (E) gene: 1,485 bp for DENV-1, DENV-2 and DENV-4, and 1,479 bp for DENV-3. Inputs are padded to 1,485 positions.
