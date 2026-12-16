@@ -39,9 +39,9 @@ This repository evaluates sequence-based dengue virus (DENV) typing from the com
 
 ## Dataset accounting
 
-| Collection | Labelled records | Complete E genes | Distinct before cap | Final sequences | Groups | Test |
+| Collection | Labelled records | Complete clean E genes | Distinct after exact deduplication | Final sequences | Groups | Test |
 |---|---:|---:|---:|---:|---:|---:|
-| India | 12,387 | 1,121 | 1,121 | 1,121 | 407 | 169 |
+| India | 12,387 | 6,289 | 2,709 | 1,121 | 407 | 169 |
 | World, India excluded | 62,410 | 52,137 | 29,467 | 8,852 | 1,763 | 1,349 |
 
 The world preprocessing report records 69,656 downloaded records, including 7,211 India records excluded from the non-India collection. The final modelling sets use a 99%-identity grouping procedure, a maximum of 20 retained distinct sequences per group and group-level 70/15/15 train/validation/test splits.
@@ -110,11 +110,17 @@ The saved outputs represent a recorded run. Reproduction requires the correspond
 - Epidemiological forecasting does not beat its climatological comparator.
 - This is not a validated diagnostic, clinical decision-support system or substitute for phylogenetic analysis and expert review.
 
-## Technical report and citation
+## Citation and archival record
+
+The software release is archived on Zenodo and can be cited using its version-specific DOI:
+
+- **Zenodo record:** [10.5281/zenodo.25268542](https://doi.org/10.5281/zenodo.25268542)
+- **Record page:** [zenodo.org/records/25268542](https://zenodo.org/records/25268542)
+- **Author:** [Om Pranab Mohanty](https://orcid.org/0009-0002-1773-971X)
+
+For citation metadata, see [CITATION.cff](CITATION.cff). For Zenodo GitHub integration metadata, see [.zenodo.json](.zenodo.json).
 
 See [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) for methodology, architecture, data accounting, quantitative results, validation design, limitations and all figure references.
-
-For methods, evaluation details and limitations, see the accompanying [technical report](TECHNICAL_REPORT.md).
 
 ## Acknowledgements
 
