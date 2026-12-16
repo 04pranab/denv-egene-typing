@@ -1,0 +1,14 @@
+scenario,accuracy,nearest_neighbour,answered,wrong_answered,accuracy_when_answered,median_identity
+real test (reference),1.0,1.0,0.995,0,1.0,0.9912458062171936
+"ambiguous bases (runs of 5-40 nt), 1% of gene",1.0,1.0,0.995,0,1.0,0.9911624789237976
+"ambiguous bases (runs of 5-40 nt), 3% of gene",1.0,1.0,0.995,0,1.0,0.9915373921394348
+"ambiguous bases (runs of 5-40 nt), 5% of gene",1.0,1.0,0.995,0,1.0,0.9914560317993164
+"ambiguous bases (runs of 5-40 nt), 10% of gene",0.9975,1.0,0.995,0,1.0,0.9916349053382874
+"5prime fragment, 800 bp",0.995,1.0,0.9925,0,1.0,0.9925000071525574
+"5prime fragment, 500 bp",1.0,1.0,0.9,0,1.0,0.9940000176429749
+"middle fragment, 800 bp",0.9975,1.0,0.995,0,1.0,0.9925000071525574
+"middle fragment, 500 bp",0.995,1.0,0.995,0,1.0,0.9940000176429749
+"3prime fragment, 800 bp",1.0,1.0,0.995,0,1.0,0.9925000071525574
+"3prime fragment, 500 bp",1.0,1.0,0.9725,0,1.0,0.9919999837875366
+50 bp clipped from both ends,1.0,1.0,0.995,0,1.0,0.9913357496261597
+combined: 3% substitutions + 3% ambiguous + 5prime 600 bp,0.9925,1.0,0.9275,1,0.9973045822102425,0.9624882936477661

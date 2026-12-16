@@ -1,0 +1,162 @@
+{
+  "folder": "world",
+  "negative_controls": {
+    "as given (first 1,485 nt)": {
+      "n": 317,
+      "answered_by_rule": 0,
+      "answered_by_confidence_only": 294,
+      "upper95_false_answer_rate": 0.0094057461666853,
+      "median_identity": 0.31575387716293335,
+      "max_identity": 0.3745774030685425
+    },
+    "placed in the E-gene frame by local alignment": {
+      "n": 317,
+      "answered_by_rule": 0,
+      "answered_by_confidence_only": 302,
+      "upper95_false_answer_rate": 0.0094057461666853,
+      "median_identity": 0.2854209542274475,
+      "max_identity": 0.3788420259952545
+    }
+  },
+  "leave_one_group_out": [
+    {
+      "held_out": "country=Thailand",
+      "n_test": 985,
+      "clusters_removed_from_training": 261,
+      "n_train": 6230,
+      "test_classes": "283/253/199/250",
+      "median_identity_to_training": 0.9871534705162048,
+      "min_identity_to_training": 0.9144781231880188,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=Indonesia",
+      "n_test": 818,
+      "clusters_removed_from_training": 284,
+      "n_train": 6563,
+      "test_classes": "229/223/225/141",
+      "median_identity_to_training": 0.9878296256065369,
+      "min_identity_to_training": 0.9474747180938721,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=Philippines",
+      "n_test": 616,
+      "clusters_removed_from_training": 154,
+      "n_train": 7190,
+      "test_classes": "199/130/233/54",
+      "median_identity_to_training": 0.9858585596084595,
+      "min_identity_to_training": 0.9441077709197998,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=China",
+      "n_test": 575,
+      "clusters_removed_from_training": 250,
+      "n_train": 6057,
+      "test_classes": "234/220/87/34",
+      "median_identity_to_training": 0.9892255663871765,
+      "min_identity_to_training": 0.9535353779792786,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=Vietnam",
+      "n_test": 574,
+      "clusters_removed_from_training": 134,
+      "n_train": 7207,
+      "test_classes": "216/200/21/137",
+      "median_identity_to_training": 0.9865319728851318,
+      "min_identity_to_training": 0.9696969985961914,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=Brazil",
+      "n_test": 557,
+      "clusters_removed_from_training": 143,
+      "n_train": 7207,
+      "test_classes": "244/200/72/41",
+      "median_identity_to_training": 0.9864773750305176,
+      "min_identity_to_training": 0.9454545378684998,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=Taiwan",
+      "n_test": 502,
+      "clusters_removed_from_training": 277,
+      "n_train": 5666,
+      "test_classes": "135/170/104/93",
+      "median_identity_to_training": 0.9892255663871765,
+      "min_identity_to_training": 0.9723905920982361,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=Colombia",
+      "n_test": 447,
+      "clusters_removed_from_training": 102,
+      "n_train": 7234,
+      "test_classes": "145/158/115/29",
+      "median_identity_to_training": 0.9865319728851318,
+      "min_identity_to_training": 0.970370352268219,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=Malaysia",
+      "n_test": 306,
+      "clusters_removed_from_training": 148,
+      "n_train": 6830,
+      "test_classes": "64/117/68/57",
+      "median_identity_to_training": 0.9885522127151489,
+      "min_identity_to_training": 0.8134680390357971,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "country=Singapore",
+      "n_test": 288,
+      "clusters_removed_from_training": 121,
+      "n_train": 6864,
+      "test_classes": "68/136/59/25",
+      "median_identity_to_training": 0.9885522127151489,
+      "min_identity_to_training": 0.970370352268219,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    }
+  ],
+  "pooled": {
+    "country": {
+      "vq": {
+        "errors": 0,
+        "n": 5668,
+        "upper95": 0.0005283946258676257
+      },
+      "kmer4": {
+        "errors": 0,
+        "n": 5668,
+        "upper95": 0.0005283946258676257
+      },
+      "nearest_neighbour": {
+        "errors": 0,
+        "n": 5668,
+        "upper95": 0.0005283946258676257
+      }
+    }
+  }
+}

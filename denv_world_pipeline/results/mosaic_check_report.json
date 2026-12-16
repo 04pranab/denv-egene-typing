@@ -1,0 +1,262 @@
+{
+  "folder": "world",
+  "window": 300,
+  "step": 100,
+  "window_min_bp": 200,
+  "tau": 0.0,
+  "max_false_decline_validation": 0.01,
+  "chimeras": [
+    {
+      "set": "end 5%",
+      "foreign_fraction": 0.05,
+      "n": 2400,
+      "nominal: answered": 2379,
+      "nominal: upper95": 0.994129392308193,
+      "identity 0.95: answered": 2341,
+      "identity 0.95: upper95": 0.9803883222433537,
+      "nominal + mosaic: answered": 2379,
+      "nominal + mosaic: upper95": 0.994129392308193
+    },
+    {
+      "set": "insert 5%",
+      "foreign_fraction": 0.05,
+      "n": 2400,
+      "nominal: answered": 2378,
+      "nominal: upper95": 0.9937863550986973,
+      "identity 0.95: answered": 2251,
+      "identity 0.95: upper95": 0.9458271261059054,
+      "nominal + mosaic: answered": 2378,
+      "nominal + mosaic: upper95": 0.9937863550986973
+    },
+    {
+      "set": "end 10%",
+      "foreign_fraction": 0.1,
+      "n": 2400,
+      "nominal: answered": 2354,
+      "nominal: upper95": 0.9852034090997202,
+      "identity 0.95: answered": 1745,
+      "identity 0.95: upper95": 0.7420373560987441,
+      "nominal + mosaic: answered": 1785,
+      "nominal + mosaic: upper95": 0.7583903986515032
+    },
+    {
+      "set": "insert 10%",
+      "foreign_fraction": 0.1,
+      "n": 2400,
+      "nominal: answered": 2289,
+      "nominal: upper95": 0.9605954778684188,
+      "identity 0.95: answered": 1346,
+      "identity 0.95: upper95": 0.5776431099907967,
+      "nominal + mosaic: answered": 1054,
+      "nominal + mosaic: upper95": 0.4560864359893371
+    },
+    {
+      "set": "end 20%",
+      "foreign_fraction": 0.2,
+      "n": 2400,
+      "nominal: answered": 1923,
+      "nominal: upper95": 0.8145798615004023,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "insert 20%",
+      "foreign_fraction": 0.2,
+      "n": 2400,
+      "nominal: answered": 1817,
+      "nominal: upper95": 0.771452730929399,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "end 30%",
+      "foreign_fraction": 0.3,
+      "n": 2400,
+      "nominal: answered": 1629,
+      "nominal: upper95": 0.6944691107618342,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "insert 30%",
+      "foreign_fraction": 0.3,
+      "n": 2400,
+      "nominal: answered": 1136,
+      "nominal: upper95": 0.49032295188607994,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "end 40%",
+      "foreign_fraction": 0.4,
+      "n": 2400,
+      "nominal: answered": 684,
+      "nominal: upper95": 0.30055415206120256,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "insert 40%",
+      "foreign_fraction": 0.4,
+      "n": 2400,
+      "nominal: answered": 419,
+      "nominal: upper95": 0.18782977155245653,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "end 50%",
+      "foreign_fraction": 0.5,
+      "n": 2400,
+      "nominal: answered": 0,
+      "nominal: upper95": 0.0012474430758731068,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "insert 50%",
+      "foreign_fraction": 0.5,
+      "n": 2400,
+      "nominal: answered": 4,
+      "nominal: upper95": 0.0038098728416421828,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "end 20% +3%",
+      "foreign_fraction": 0.2,
+      "n": 2400,
+      "nominal: answered": 1737,
+      "nominal: upper95": 0.7387635325951147,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0012474430758731068,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0012474430758731068
+    },
+    {
+      "set": "nb07-style 30-70%",
+      "foreign_fraction": 0.5,
+      "n": 800,
+      "nominal: answered": 241,
+      "nominal: upper95": 0.3290727781948681,
+      "identity 0.95: answered": 0,
+      "identity 0.95: upper95": 0.0037376628261006077,
+      "nominal + mosaic: answered": 0,
+      "nominal + mosaic: upper95": 0.0037376628261006077
+    }
+  ],
+  "real_cost": [
+    {
+      "set": "real test",
+      "n": 800,
+      "nominal: answered %": 99.875,
+      "identity 0.95: answered %": 99.875,
+      "nominal + mosaic: answered %": 99.875
+    },
+    {
+      "set": "10% substitutions",
+      "n": 800,
+      "nominal: answered %": 84.75,
+      "identity 0.95: answered %": 0.0,
+      "nominal + mosaic: answered %": 84.75
+    },
+    {
+      "set": "5prime 800 bp",
+      "n": 800,
+      "nominal: answered %": 99.375,
+      "identity 0.95: answered %": 99.375,
+      "nominal + mosaic: answered %": 99.375
+    },
+    {
+      "set": "middle 800 bp",
+      "n": 800,
+      "nominal: answered %": 99.875,
+      "identity 0.95: answered %": 99.875,
+      "nominal + mosaic: answered %": 99.875
+    },
+    {
+      "set": "3prime 800 bp",
+      "n": 800,
+      "nominal: answered %": 99.875,
+      "identity 0.95: answered %": 99.875,
+      "nominal + mosaic: answered %": 99.875
+    },
+    {
+      "set": "5prime 500 bp",
+      "n": 800,
+      "nominal: answered %": 89.625,
+      "identity 0.95: answered %": 89.625,
+      "nominal + mosaic: answered %": 89.625
+    },
+    {
+      "set": "other dataset (India, n=1121)",
+      "n": 1121,
+      "nominal: answered %": 100.0,
+      "identity 0.95: answered %": 96.25334522747548,
+      "nominal + mosaic: answered %": 100.0
+    }
+  ],
+  "tuning": [
+    {
+      "tau": 0.0,
+      "false_decline_real_val": 0.0,
+      "chimeras_caught_val": 1.0
+    },
+    {
+      "tau": 0.7,
+      "false_decline_real_val": 0.0,
+      "chimeras_caught_val": 1.0
+    },
+    {
+      "tau": 0.75,
+      "false_decline_real_val": 0.0,
+      "chimeras_caught_val": 1.0
+    },
+    {
+      "tau": 0.78,
+      "false_decline_real_val": 0.0,
+      "chimeras_caught_val": 1.0
+    },
+    {
+      "tau": 0.8,
+      "false_decline_real_val": 0.0,
+      "chimeras_caught_val": 1.0
+    },
+    {
+      "tau": 0.82,
+      "false_decline_real_val": 0.0,
+      "chimeras_caught_val": 1.0
+    },
+    {
+      "tau": 0.85,
+      "false_decline_real_val": 0.0,
+      "chimeras_caught_val": 1.0
+    },
+    {
+      "tau": 0.88,
+      "false_decline_real_val": 0.0,
+      "chimeras_caught_val": 1.0
+    },
+    {
+      "tau": 0.9,
+      "false_decline_real_val": 0.00125,
+      "chimeras_caught_val": 1.0
+    }
+  ]
+}

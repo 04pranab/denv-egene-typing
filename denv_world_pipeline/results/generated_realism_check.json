@@ -1,0 +1,8 @@
+{
+  "n_checked": 100,
+  "generated_median_identity_to_nearest_real": 0.9737373737373738,
+  "real_heldout_median_identity": 0.9858585858585859,
+  "generated_median_stop_codons": 0,
+  "generated_without_stop_codon_fraction": 0.73,
+  "looks_like_real_E_genes": true
+}

@@ -1,0 +1,7 @@
+task,method,errors,same_genotype,other_genotype_same_serotype,other_serotype
+genotype,nearest_neighbour,13,0,13,0
+genotype,kmer5_logreg,370,0,370,0
+genotype,transformer_4mer,1648,0,1647,1
+major_lineage,nearest_neighbour,13,9,4,0
+major_lineage,kmer5_logreg,1563,926,637,0
+major_lineage,transformer_4mer,2115,1455,660,0

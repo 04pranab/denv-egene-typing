@@ -1,0 +1,33 @@
+rule,input,n,answered_pct,wrong_answers_given
+1 confidence only,real test,169,100.0,0.0
+2 + ensemble agreement,real test,169,100.0,0.0
+3 + similarity to training data,real test,169,100.0,0.0
+4 + enough sequence (full rule),real test,169,100.0,0.0
+1 confidence only,mutated 10%,169,100.0,2.0
+2 + ensemble agreement,mutated 10%,169,92.89940828402366,0.0
+3 + similarity to training data,mutated 10%,169,92.89940828402366,0.0
+4 + enough sequence (full rule),mutated 10%,169,92.89940828402366,0.0
+1 confidence only,mutated 20%,169,86.98224852071006,16.0
+2 + ensemble agreement,mutated 20%,169,43.19526627218935,0.0
+3 + similarity to training data,mutated 20%,169,0.0,0.0
+4 + enough sequence (full rule),mutated 20%,169,0.0,0.0
+1 confidence only,window 450 bp,169,100.0,0.0
+2 + ensemble agreement,window 450 bp,169,99.40828402366864,0.0
+3 + similarity to training data,window 450 bp,169,99.40828402366864,0.0
+4 + enough sequence (full rule),window 450 bp,169,93.49112426035504,0.0
+1 confidence only,window 300 bp,169,100.0,0.0
+2 + ensemble agreement,window 300 bp,169,91.12426035502959,0.0
+3 + similarity to training data,window 300 bp,169,91.12426035502959,0.0
+4 + enough sequence (full rule),window 300 bp,169,0.0,0.0
+1 confidence only,shuffled bases,169,75.7396449704142,
+2 + ensemble agreement,shuffled bases,169,14.792899408284024,
+3 + similarity to training data,shuffled bases,169,0.0,
+4 + enough sequence (full rule),shuffled bases,169,0.0,
+1 confidence only,random bases,169,69.8224852071006,
+2 + ensemble agreement,random bases,169,7.6923076923076925,
+3 + similarity to training data,random bases,169,0.0,
+4 + enough sequence (full rule),random bases,169,0.0,
+1 confidence only,recombinant-like,169,98.22485207100591,
+2 + ensemble agreement,recombinant-like,169,62.1301775147929,
+3 + similarity to training data,recombinant-like,169,0.0,
+4 + enough sequence (full rule),recombinant-like,169,0.0,

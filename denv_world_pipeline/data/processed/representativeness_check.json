@@ -1,0 +1,14 @@
+{
+  "n_sequences": 8852,
+  "top_year": 2019,
+  "top_year_pct": 7.388160867600543,
+  "region_coverage_pct": 100.0,
+  "region_type": "country",
+  "top_region": "Thailand",
+  "top_region_pct_of_known": 11.12742882964302,
+  "top_lab": "CDC",
+  "top_lab_pct_of_known": 5.603184323331292,
+  "by_source": {
+    "GISAID-World": 8852
+  }
+}

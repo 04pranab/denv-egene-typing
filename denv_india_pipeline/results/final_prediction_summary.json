@@ -1,0 +1,54 @@
+{
+  "historical_evaluation": {
+    "n_pairs": 19,
+    "acc_persistence": 0.6842105263157895,
+    "acc_climatological": 0.7368421052631579,
+    "acc_naive_flat_comparison": 0.7894736842105263,
+    "acc_nested_honest": 0.7368421052631579,
+    "beats_baseline": false,
+    "production_config": {
+      "feature_set": "genomic+enso",
+      "model": "logreg_C0.5"
+    },
+    "config_selection_votes": {
+      "genomic_only+logreg_C0.1": 3,
+      "genomic_only+logreg_C0.5": 3,
+      "genomic+enso+logreg_C0.5": 7,
+      "genomic+enso+logreg_C1.0": 1,
+      "genomic+t2m+enso+logreg_C0.5": 1,
+      "genomic+enso+gaussian_nb": 3,
+      "genomic+t2m+enso+gaussian_nb": 1
+    }
+  },
+  "forward_projection": {
+    "2025": {
+      "proportions": {
+        "DENV1": 0.058,
+        "DENV2": 0.463,
+        "DENV3": 0.48,
+        "DENV4": 0.0
+      },
+      "predicted_dominant": "DENV3"
+    },
+    "2026": {
+      "proportions": {
+        "DENV1": 0.05,
+        "DENV2": 0.424,
+        "DENV3": 0.526,
+        "DENV4": 0.0
+      },
+      "predicted_dominant": "DENV3"
+    },
+    "2027": {
+      "proportions": {
+        "DENV1": 0.051,
+        "DENV2": 0.376,
+        "DENV3": 0.574,
+        "DENV4": 0.0
+      },
+      "predicted_dominant": "DENV3"
+    }
+  },
+  "records_used": 9442,
+  "years_modelled": 20
+}

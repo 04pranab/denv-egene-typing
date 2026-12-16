@@ -1,0 +1,21 @@
+step,records,reason
+records read from the input files,13092,all files in data/raw
+removed: no readable serotype,705,header has no DENV1-4 label
+removed: fragment with more than 5% ambiguous bases,0,"short sequence too uncertain to use (genomes are judged on E only, below)"
+removed: label contradicts the sequence,0,sequence matches a different serotype's E gene
+sequences examined for an E gene,12387,
+removed: shorter_than_complete_E,5137,shorter than the full E gene (fragment)
+removed: E_not_fully_covered_by_alignment,89,alignment does not cover the whole E gene
+removed: E_incomplete_at_sequence_end,1,E gene runs off the end of the sequence
+removed: indel_changes_E_length,48,insertion/deletion changes the E length
+removed: low_similarity_to_serotype_reference,390,too different from the serotype's reference (not a normal E gene)
+removed: too_many_N_inside_E,356,more than 5% ambiguous bases inside E
+removed: stop_codon_inside_E,77,stop codon inside E (sequencing or assembly error)
+kept: complete E gene,6289,"exact RefSeq length (1,485 bp; DENV3 1,479 bp)"
+removed: exact copy of another record,3580,one copy of every distinct sequence is kept
+removed: group already holds 20 distinct sequences,1588,stops one outbreak family dominating
+kept for training / validation / testing,1121,
+  groups at >= 99% identity,407,"each group goes entirely to train, validation or test"
+  train set,783,
+  val set,169,
+  test set,169,

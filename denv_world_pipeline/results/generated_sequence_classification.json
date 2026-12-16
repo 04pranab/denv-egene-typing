@@ -1,0 +1,12 @@
+{
+  "n_generated": 100,
+  "answered": 88,
+  "no_call": 12,
+  "serotype_among_answered": {
+    "DENV1": 30,
+    "DENV2": 23,
+    "DENV3": 15,
+    "DENV4": 20
+  },
+  "mean_confidence_all": 0.998518168926239
+}

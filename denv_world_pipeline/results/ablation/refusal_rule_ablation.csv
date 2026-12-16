@@ -1,0 +1,33 @@
+rule,input,n,answered_pct,wrong_answers_given
+1 confidence only,real test,1349,100.0,0.0
+2 + ensemble agreement,real test,1349,100.0,0.0
+3 + similarity to training data,real test,1349,100.0,0.0
+4 + enough sequence (full rule),real test,1349,100.0,0.0
+1 confidence only,mutated 10%,400,99.75,0.0
+2 + ensemble agreement,mutated 10%,400,97.5,0.0
+3 + similarity to training data,mutated 10%,400,97.0,0.0
+4 + enough sequence (full rule),mutated 10%,400,97.0,0.0
+1 confidence only,mutated 20%,400,88.75,38.0
+2 + ensemble agreement,mutated 20%,400,69.0,9.0
+3 + similarity to training data,mutated 20%,400,0.0,0.0
+4 + enough sequence (full rule),mutated 20%,400,0.0,0.0
+1 confidence only,window 450 bp,400,99.75,0.0
+2 + ensemble agreement,window 450 bp,400,99.75,0.0
+3 + similarity to training data,window 450 bp,400,99.75,0.0
+4 + enough sequence (full rule),window 450 bp,400,96.0,0.0
+1 confidence only,window 300 bp,400,98.0,13.0
+2 + ensemble agreement,window 300 bp,400,94.0,6.0
+3 + similarity to training data,window 300 bp,400,93.75,6.0
+4 + enough sequence (full rule),window 300 bp,400,0.0,0.0
+1 confidence only,shuffled bases,400,79.75,
+2 + ensemble agreement,shuffled bases,400,41.75,
+3 + similarity to training data,shuffled bases,400,0.0,
+4 + enough sequence (full rule),shuffled bases,400,0.0,
+1 confidence only,random bases,400,79.0,
+2 + ensemble agreement,random bases,400,39.75,
+3 + similarity to training data,random bases,400,0.0,
+4 + enough sequence (full rule),random bases,400,0.0,
+1 confidence only,recombinant-like,400,86.25,
+2 + ensemble agreement,recombinant-like,400,63.0,
+3 + similarity to training data,recombinant-like,400,0.0,
+4 + enough sequence (full rule),recombinant-like,400,0.0,

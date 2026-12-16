@@ -1,0 +1,104 @@
+{
+  "pad_length": 1485,
+  "min_length": 1479,
+  "e_gene_reference": {
+    "DENV1": {
+      "refseq": "NC_001477.1",
+      "product": "envelope protein E",
+      "start_1based": 935,
+      "end": 2419,
+      "length_bp": 1485,
+      "codons": 495
+    },
+    "DENV2": {
+      "refseq": "NC_001474.2",
+      "product": "envelope protein E",
+      "start_1based": 937,
+      "end": 2421,
+      "length_bp": 1485,
+      "codons": 495
+    },
+    "DENV3": {
+      "refseq": "NC_001475.2",
+      "product": "envelope protein E",
+      "start_1based": 935,
+      "end": 2413,
+      "length_bp": 1479,
+      "codons": 493
+    },
+    "DENV4": {
+      "refseq": "NC_002640.1",
+      "product": "envelope protein E",
+      "start_1based": 939,
+      "end": 2423,
+      "length_bp": 1485,
+      "codons": 495
+    }
+  },
+  "e_tolerance_bp": 0,
+  "cluster_identity": 0.99,
+  "load": {
+    "GISAID-World": {
+      "records": 69656,
+      "no_serotype_in_header": 0,
+      "misfiled_vs_filename": 69
+    },
+    "gisaid_world_india_rows_excluded": 7211
+  },
+  "label_audit": {
+    "india_label_conflicts": 20,
+    "world_label_conflicts": 0
+  },
+  "qc": {
+    "genbank_india": {
+      "records": 0
+    },
+    "gisaid_india": {
+      "records": 0
+    },
+    "gisaid_world": {
+      "records": 62445,
+      "no_serotype": 0,
+      "too_many_N": 15,
+      "valid": 62430
+    }
+  },
+  "dataset": "world",
+  "e_extraction_india": {
+    "ok": 52137,
+    "low_similarity_to_serotype_reference": 4420,
+    "shorter_than_complete_E": 3632,
+    "too_many_N_inside_E": 1124,
+    "E_not_fully_covered_by_alignment": 587,
+    "stop_codon_inside_E": 213,
+    "E_incomplete_at_sequence_end": 167,
+    "indel_changes_E_length": 130
+  },
+  "india_complete_E": 8852,
+  "exact_copies_removed": 22670,
+  "group_cap_removed": 20615,
+  "max_per_group": 20,
+  "groups": 1763,
+  "largest_group_before_cap": 5047,
+  "splits": {
+    "train": 6152,
+    "val": 1351,
+    "test": 1349
+  },
+  "class_weights": {
+    "DENV1": 0.7977178423236515,
+    "DENV2": 0.7271867612293145,
+    "DENV3": 1.1858134155744025,
+    "DENV4": 1.8940886699507389
+  },
+  "heldout_nearest_train_identity_bins": {
+    "99-99.5%": 1061,
+    "98-99%": 1028,
+    ">=99.5%": 475,
+    "97-98%": 103,
+    "95-97%": 28,
+    "<95%": 5
+  },
+  "labelled_records": 62410,
+  "same_isolate_duplicates": 7312
+}

@@ -1,0 +1,148 @@
+{
+  "folder": "india",
+  "n_sub": 169,
+  "thresholds_used": {
+    "confidence": 0.9,
+    "identity": 0.85,
+    "covered_bp": 450
+  },
+  "grid_settings": 75,
+  "safe_settings": 15,
+  "nominal_setting": {
+    "coverage_bp": 450,
+    "confidence": 0.9,
+    "identity": 0.85,
+    "real_answered": 1.0,
+    "wrong_answers": 0,
+    "junk_answered": 59,
+    "safe": false
+  },
+  "degradation": [
+    {
+      "scenario": "real test (reference)",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9912102818489075
+    },
+    {
+      "scenario": "ambiguous bases (runs of 5-40 nt), 1% of gene",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9910096526145935
+    },
+    {
+      "scenario": "ambiguous bases (runs of 5-40 nt), 3% of gene",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.990959644317627
+    },
+    {
+      "scenario": "ambiguous bases (runs of 5-40 nt), 5% of gene",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9913232326507568
+    },
+    {
+      "scenario": "ambiguous bases (runs of 5-40 nt), 10% of gene",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9910714030265808
+    },
+    {
+      "scenario": "5prime fragment, 800 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9937499761581421
+    },
+    {
+      "scenario": "5prime fragment, 500 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.9822485207100592,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9959999918937683
+    },
+    {
+      "scenario": "middle fragment, 800 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9912499785423279
+    },
+    {
+      "scenario": "middle fragment, 500 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9940000176429749
+    },
+    {
+      "scenario": "3prime fragment, 800 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9937499761581421
+    },
+    {
+      "scenario": "3prime fragment, 500 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9959999918937683
+    },
+    {
+      "scenario": "50 bp clipped from both ends",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 1.0,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9913357496261597
+    },
+    {
+      "scenario": "combined: 3% substitutions + 3% ambiguous + 5prime 600 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.9644970414201184,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9642248749732971
+    }
+  ],
+  "cross_dataset_group_bound": {
+    "model_trained_on": "india",
+    "tested_on": "world (non-India)",
+    "sequences": 29467,
+    "groups": 1907,
+    "groups_with_error": 0,
+    "upper95_error_per_group": 0.0015696803811664334,
+    "upper95_error_per_sequence": 0.00010165880475422538
+  }
+}

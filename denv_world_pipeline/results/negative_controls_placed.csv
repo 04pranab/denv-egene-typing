@@ -1,0 +1,9 @@
+virus,n,answered_by_rule,conf_only,mean_confidence,median_identity,mode
+chikungunya_E1,40,0,32,0.9324959,0.27138048,placed in the E-gene frame by local alignment
+japanese_encephalitis,40,0,39,0.9846408,0.31676808,placed in the E-gene frame by local alignment
+st_louis_encephalitis,37,0,34,0.9713147,0.32390574,placed in the E-gene frame by local alignment
+tick_borne_encephalitis,40,0,39,0.9938121,0.2765252,placed in the E-gene frame by local alignment
+usutu,40,0,40,0.99961346,0.27217817,placed in the E-gene frame by local alignment
+west_nile,40,0,40,0.9962292,0.3198107,placed in the E-gene frame by local alignment
+yellow_fever,40,0,39,0.99279326,0.26044405,placed in the E-gene frame by local alignment
+zika,40,0,39,0.9874557,0.32457912,placed in the E-gene frame by local alignment

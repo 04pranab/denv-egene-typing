@@ -1,0 +1,104 @@
+{
+  "folder": "world",
+  "cross_dataset": {
+    "model_trained_on": "world",
+    "tested_on": "India",
+    "n": 1121,
+    "classes_present": [
+      272,
+      446,
+      271,
+      132
+    ],
+    "accuracy": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "ci_by": "country",
+    "errors": 0,
+    "upper95_error_per_sequence": 0.0026688072943848507,
+    "nearest_neighbour_accuracy": 1.0,
+    "rule_answered": 1.0,
+    "wrong_answers_given": 0,
+    "by_identity": {
+      "85-90%": {
+        "n": 1,
+        "accuracy": 1.0,
+        "answered": 1.0
+      },
+      "90-95%": {
+        "n": 41,
+        "accuracy": 1.0,
+        "answered": 1.0
+      },
+      "95-97%": {
+        "n": 169,
+        "accuracy": 1.0,
+        "answered": 1.0
+      },
+      "97-99%": {
+        "n": 381,
+        "accuracy": 1.0,
+        "answered": 1.0
+      },
+      ">=99%": {
+        "n": 529,
+        "accuracy": 1.0,
+        "answered": 1.0
+      }
+    }
+  },
+  "grouped_cv": {
+    "folds": 5,
+    "pooled_sequences": 8852,
+    "groups": 1763,
+    "methods": {
+      "vq": {
+        "n": 8852,
+        "errors": 0,
+        "accuracy": 1.0,
+        "upper95_error_per_sequence": 0.0003383670827351753,
+        "groups": 1763,
+        "groups_with_error": 0,
+        "upper95_error_per_group": 0.0016977813409948441,
+        "per_serotype_accuracy": {
+          "DENV1": 1.0,
+          "DENV2": 1.0,
+          "DENV3": 1.0,
+          "DENV4": 1.0
+        }
+      },
+      "kmer4": {
+        "n": 8852,
+        "errors": 1,
+        "accuracy": 0.9998870311793945,
+        "upper95_error_per_sequence": 0.0005357954644813918,
+        "groups": 1763,
+        "groups_with_error": 1,
+        "upper95_error_per_group": 0.0026879356307471297,
+        "per_serotype_accuracy": {
+          "DENV1": 0.9996398991717681,
+          "DENV2": 1.0,
+          "DENV3": 1.0,
+          "DENV4": 1.0
+        }
+      },
+      "nearest_neighbour": {
+        "n": 8852,
+        "errors": 0,
+        "accuracy": 1.0,
+        "upper95_error_per_sequence": 0.0003383670827351753,
+        "groups": 1763,
+        "groups_with_error": 0,
+        "upper95_error_per_group": 0.0016977813409948441,
+        "per_serotype_accuracy": {
+          "DENV1": 1.0,
+          "DENV2": 1.0,
+          "DENV3": 1.0,
+          "DENV4": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "test_india": {
+    "n": 1349,
+    "accuracy": 1.0,
+    "ci95_cluster_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "roc_auc_macro": 1.0,
+    "per_class_accuracy": {
+      "DENV1": 100.0,
+      "DENV2": 100.0,
+      "DENV3": 100.0,
+      "DENV4": 100.0
+    },
+    "confusion_matrix": [
+      [
+        422,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        460,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        297,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        170
+      ]
+    ],
+    "class_names": [
+      "DENV1",
+      "DENV2",
+      "DENV3",
+      "DENV4"
+    ],
+    "by_nearest_training_identity": {
+      "<95%": {
+        "accuracy": 1.0,
+        "correct": 5,
+        "n": 5
+      },
+      "95-97%": {
+        "accuracy": 1.0,
+        "correct": 9,
+        "n": 9
+      },
+      "97-98%": {
+        "accuracy": 1.0,
+        "correct": 83,
+        "n": 83
+      },
+      "98-99%": {
+        "accuracy": 1.0,
+        "correct": 473,
+        "n": 473
+      },
+      "99-99.5%": {
+        "accuracy": 1.0,
+        "correct": 520,
+        "n": 520
+      },
+      ">=99.5%": {
+        "accuracy": 1.0,
+        "correct": 259,
+        "n": 259
+      }
+    }
+  },
+  "external_world": null,
+  "temporal_holdout": {
+    "cutoff_year": 2022,
+    "n_train": 6628,
+    "n_test": 1432,
+    "accuracy": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "errors": 0
+  },
+  "calibration": {
+    "temperature": 0.2462715059518814,
+    "table": [
+      {
+        "set": "train",
+        "calibration": "before",
+        "ece": 0.0234,
+        "nll": 0.02376,
+        "brier": 0.00095,
+        "accuracy": 1.0
+      },
+      {
+        "set": "train",
+        "calibration": "after",
+        "ece": 0.0,
+        "nll": 0.0,
+        "brier": 0.0,
+        "accuracy": 1.0
+      },
+      {
+        "set": "val",
+        "calibration": "before",
+        "ece": 0.02311,
+        "nll": 0.02344,
+        "brier": 0.00088,
+        "accuracy": 1.0
+      },
+      {
+        "set": "val",
+        "calibration": "after",
+        "ece": 0.0,
+        "nll": 0.0,
+        "brier": 0.0,
+        "accuracy": 1.0
+      },
+      {
+        "set": "test",
+        "calibration": "before",
+        "ece": 0.02379,
+        "nll": 0.0242,
+        "brier": 0.00107,
+        "accuracy": 1.0
+      },
+      {
+        "set": "test",
+        "calibration": "after",
+        "ece": 0.0,
+        "nll": 0.0,
+        "brier": 0.0,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "baselines": [
+    {
+      "set": "test",
+      "n": 1349,
+      "transformer": 1.0,
+      "nearest_neighbour": 1.0,
+      "kmer_logreg": 1.0,
+      "transformer_vs_NN_disagree": 0
+    }
+  ],
+  "decision_rule": {
+    "confidence_min": 0.9,
+    "nearest_training_identity_min": 0.85,
+    "ensemble_size": 3,
+    "performance": {
+      "val": {
+        "coverage": 1.0,
+        "accuracy_answered": 1.0,
+        "errors_total": 0,
+        "errors_answered": 0
+      },
+      "test": {
+        "coverage": 0.9970348406226834,
+        "accuracy_answered": 1.0,
+        "errors_total": 0,
+        "errors_answered": 0
+      }
+    }
+  },
+  "stress_tests": [
+    {
+      "test": "mutated 0%",
+      "n": 400,
+      "accuracy_all": 1.0,
+      "mean_confidence": 1.0,
+      "mean_identity_to_train": 0.9897,
+      "accepted": 0.995,
+      "accuracy_when_accepted": 1.0
+    },
+    {
+      "test": "mutated 1%",
+      "n": 400,
+      "accuracy_all": 1.0,
+      "mean_confidence": 1.0,
+      "mean_identity_to_train": 0.9799,
+      "accepted": 0.995,
+      "accuracy_when_accepted": 1.0
+    },
+    {
+      "test": "mutated 3%",
+      "n": 400,
+      "accuracy_all": 0.9975,
+      "mean_confidence": 0.9994,
+      "mean_identity_to_train": 0.9606,
+      "accepted": 0.9825,
+      "accuracy_when_accepted": 1.0
+    },
+    {
+      "test": "mutated 5%",
+      "n": 400,
+      "accuracy_all": 1.0,
+      "mean_confidence": 0.9996,
+      "mean_identity_to_train": 0.9407,
+      "accepted": 0.9725,
+      "accuracy_when_accepted": 1.0
+    },
+    {
+      "test": "mutated 10%",
+      "n": 400,
+      "accuracy_all": 0.9875,
+      "mean_confidence": 0.998,
+      "mean_identity_to_train": 0.891,
+      "accepted": 0.86,
+      "accuracy_when_accepted": 1.0
+    },
+    {
+      "test": "mutated 20%",
+      "n": 400,
+      "accuracy_all": 0.765,
+      "mean_confidence": 0.9556,
+      "mean_identity_to_train": 0.793,
+      "accepted": 0.0,
+      "accuracy_when_accepted": ""
+    },
+    {
+      "test": "mutated 30%",
+      "n": 400,
+      "accuracy_all": 0.445,
+      "mean_confidence": 0.9395,
+      "mean_identity_to_train": 0.6949,
+      "accepted": 0.0,
+      "accuracy_when_accepted": ""
+    },
+    {
+      "test": "shuffled bases",
+      "n": 400,
+      "accuracy_all": "",
+      "mean_confidence": 0.9571,
+      "mean_identity_to_train": 0.2772,
+      "accepted": 0.0,
+      "accuracy_when_accepted": ""
+    },
+    {
+      "test": "random bases",
+      "n": 400,
+      "accuracy_all": "",
+      "mean_confidence": 0.9659,
+      "mean_identity_to_train": 0.2676,
+      "accepted": 0.0,
+      "accuracy_when_accepted": ""
+    },
+    {
+      "test": "recombinant-like",
+      "n": 400,
+      "accuracy_all": "",
+      "mean_confidence": 0.9795,
+      "mean_identity_to_train": 0.8015,
+      "accepted": 0.0,
+      "accuracy_when_accepted": ""
+    }
+  ],
+  "generated_sequences": {
+    "n_generated": 100,
+    "answered": 88,
+    "no_call": 12,
+    "serotype_among_answered": {
+      "DENV1": 30,
+      "DENV2": 23,
+      "DENV3": 15,
+      "DENV4": 20
+    },
+    "mean_confidence_all": 0.998518168926239
+  },
+  "label_permutation_probe_final_acc": 34.379063719115734,
+  "evidence": {
+    "error_rate_bounds": [
+      {
+        "set": "India held-out test",
+        "sequences": 1349,
+        "seq_errors": 0,
+        "seq_error_upper95": 0.0022182419675788284,
+        "groups": 301,
+        "group_errors": 0,
+        "group_error_upper95": 0.00990323570269468
+      }
+    ],
+    "identity_gap": {
+      "right_median": 0.9912458062171936,
+      "right_lowest": 0.870707094669342,
+      "wrong_median": 0.675420880317688,
+      "wrong_highest": 0.6961403489112854,
+      "smallest_gap": 0.19595962762832642,
+      "wrong_closer": 0
+    },
+    "probability_quality": {
+      "log_loss": 4.9354757720720954e-06,
+      "brier": 5.835874236015912e-08,
+      "min_margin": 0.987461268901825,
+      "median_margin": 1.0,
+      "min_confidence_on_correct": 0.9936808347702026
+    },
+    "fragment_test": [
+      {
+        "window_bp": 200,
+        "n": 400,
+        "accuracy_all": 0.9,
+        "accepted": 0.0,
+        "accuracy_when_accepted": NaN,
+        "wrong_answers_given": 0
+      },
+      {
+        "window_bp": 300,
+        "n": 400,
+        "accuracy_all": 0.96,
+        "accepted": 0.0,
+        "accuracy_when_accepted": NaN,
+        "wrong_answers_given": 0
+      },
+      {
+        "window_bp": 450,
+        "n": 400,
+        "accuracy_all": 0.9975,
+        "accepted": 0.965,
+        "accuracy_when_accepted": 1.0,
+        "wrong_answers_given": 0
+      },
+      {
+        "window_bp": 600,
+        "n": 400,
+        "accuracy_all": 0.9975,
+        "accepted": 0.995,
+        "accuracy_when_accepted": 1.0,
+        "wrong_answers_given": 0
+      },
+      {
+        "window_bp": 900,
+        "n": 400,
+        "accuracy_all": 0.9975,
+        "accepted": 0.995,
+        "accuracy_when_accepted": 1.0,
+        "wrong_answers_given": 0
+      },
+      {
+        "window_bp": 1200,
+        "n": 400,
+        "accuracy_all": 1.0,
+        "accepted": 0.995,
+        "accuracy_when_accepted": 1.0,
+        "wrong_answers_given": 0
+      }
+    ]
+  },
+  "balancing_ablation": [
+    {
+      "training": "class weights (main)",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "errors": 0,
+      "recall_DENV1": 1.0,
+      "recall_DENV2": 1.0,
+      "recall_DENV3": 1.0,
+      "recall_DENV4": 1.0
+    },
+    {
+      "training": "no balancing",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "errors": 0,
+      "recall_DENV1": 1.0,
+      "recall_DENV2": 1.0,
+      "recall_DENV3": 1.0,
+      "recall_DENV4": 1.0
+    },
+    {
+      "training": "balanced sampling",
+      "accuracy": 0.997,
+      "macro_f1": 0.9977,
+      "errors": 4,
+      "recall_DENV1": 1.0,
+      "recall_DENV2": 0.9913,
+      "recall_DENV3": 1.0,
+      "recall_DENV4": 1.0
+    }
+  ],
+  "memorisation_flag": false,
+  "confidence_alone_unsafe_for_junk_input": true,
+  "intended_use": "Dengue serotype assignment from a complete E gene (1,479/1,485 bp). Sequences that are incomplete, non-dengue or far from training data are returned as 'no call'."
+}

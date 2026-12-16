@@ -1,0 +1,16 @@
+fold,method,n_test,groups,errors
+0,vq,225,84,0
+0,kmer4,225,84,0
+0,nearest_neighbour,225,84,0
+1,vq,224,84,0
+1,kmer4,224,84,0
+1,nearest_neighbour,224,84,0
+2,vq,224,78,0
+2,kmer4,224,78,0
+2,nearest_neighbour,224,78,0
+3,vq,224,82,0
+3,kmer4,224,82,0
+3,nearest_neighbour,224,82,0
+4,vq,224,79,0
+4,kmer4,224,79,0
+4,nearest_neighbour,224,79,0

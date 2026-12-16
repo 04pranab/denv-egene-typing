@@ -1,0 +1,29 @@
+{
+  "2025": {
+    "proportions": {
+      "DENV1": 0.058,
+      "DENV2": 0.463,
+      "DENV3": 0.48,
+      "DENV4": 0.0
+    },
+    "predicted_dominant": "DENV3"
+  },
+  "2026": {
+    "proportions": {
+      "DENV1": 0.05,
+      "DENV2": 0.424,
+      "DENV3": 0.526,
+      "DENV4": 0.0
+    },
+    "predicted_dominant": "DENV3"
+  },
+  "2027": {
+    "proportions": {
+      "DENV1": 0.051,
+      "DENV2": 0.376,
+      "DENV3": 0.574,
+      "DENV4": 0.0
+    },
+    "predicted_dominant": "DENV3"
+  }
+}

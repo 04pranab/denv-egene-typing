@@ -1,0 +1,239 @@
+{
+  "folder": "world",
+  "lineage_table": "lineage_designations_2023-07-28.csv",
+  "labelled": 3898,
+  "total": 3898,
+  "serotype_conflicts": 0,
+  "evaluable": {
+    "genotype": {
+      "classes": 15,
+      "sequences": 3869,
+      "excluded_sequences": 29
+    },
+    "major_lineage": {
+      "classes": 37,
+      "sequences": 3387,
+      "excluded_sequences": 200
+    }
+  },
+  "cv": [
+    {
+      "task": "genotype",
+      "method": "nearest_neighbour",
+      "n": 3869,
+      "classes": 15,
+      "accuracy": 0.9966399586456449,
+      "errors": 13,
+      "balanced_accuracy": 0.9902702586691625,
+      "macro_f1": 0.9933007587960627,
+      "groups": 821,
+      "groups_with_error": 8,
+      "upper95_error_per_group": 0.017512920047668037
+    },
+    {
+      "task": "genotype",
+      "method": "kmer5_logreg",
+      "n": 3869,
+      "classes": 15,
+      "accuracy": 0.9043680537606616,
+      "errors": 370,
+      "balanced_accuracy": 0.5952125427390117,
+      "macro_f1": 0.5698430738001342,
+      "groups": 821,
+      "groups_with_error": 125,
+      "upper95_error_per_group": 0.17441115902751528
+    },
+    {
+      "task": "genotype",
+      "method": "transformer_4mer",
+      "n": 3869,
+      "classes": 15,
+      "accuracy": 0.5740501421555957,
+      "errors": 1648,
+      "balanced_accuracy": 0.6175676587254831,
+      "macro_f1": 0.5270524724050472,
+      "groups": 821,
+      "groups_with_error": 325,
+      "upper95_error_per_group": 0.4247867775413059
+    },
+    {
+      "task": "major_lineage",
+      "method": "nearest_neighbour",
+      "n": 3387,
+      "classes": 37,
+      "accuracy": 0.9961617950989076,
+      "errors": 13,
+      "balanced_accuracy": 0.9937879176828736,
+      "macro_f1": 0.9949428810612407,
+      "groups": 689,
+      "groups_with_error": 12,
+      "upper95_error_per_group": 0.02806606698805203
+    },
+    {
+      "task": "major_lineage",
+      "method": "kmer5_logreg",
+      "n": 3387,
+      "classes": 37,
+      "accuracy": 0.5385296722763507,
+      "errors": 1563,
+      "balanced_accuracy": 0.26001076123027345,
+      "macro_f1": 0.21170063408718423,
+      "groups": 689,
+      "groups_with_error": 355,
+      "upper95_error_per_group": 0.5471897037107121
+    },
+    {
+      "task": "major_lineage",
+      "method": "transformer_4mer",
+      "n": 3387,
+      "classes": 37,
+      "accuracy": 0.3755535872453498,
+      "errors": 2115,
+      "balanced_accuracy": 0.37643501293078363,
+      "macro_f1": 0.31553776698505537,
+      "groups": 689,
+      "groups_with_error": 453,
+      "upper95_error_per_group": 0.6873954100043674
+    }
+  ],
+  "error_levels": [
+    {
+      "task": "genotype",
+      "method": "nearest_neighbour",
+      "errors": 13,
+      "same_genotype": 0,
+      "other_genotype_same_serotype": 13,
+      "other_serotype": 0
+    },
+    {
+      "task": "genotype",
+      "method": "kmer5_logreg",
+      "errors": 370,
+      "same_genotype": 0,
+      "other_genotype_same_serotype": 370,
+      "other_serotype": 0
+    },
+    {
+      "task": "genotype",
+      "method": "transformer_4mer",
+      "errors": 1648,
+      "same_genotype": 0,
+      "other_genotype_same_serotype": 1647,
+      "other_serotype": 1
+    },
+    {
+      "task": "major_lineage",
+      "method": "nearest_neighbour",
+      "errors": 13,
+      "same_genotype": 9,
+      "other_genotype_same_serotype": 4,
+      "other_serotype": 0
+    },
+    {
+      "task": "major_lineage",
+      "method": "kmer5_logreg",
+      "errors": 1563,
+      "same_genotype": 926,
+      "other_genotype_same_serotype": 637,
+      "other_serotype": 0
+    },
+    {
+      "task": "major_lineage",
+      "method": "transformer_4mer",
+      "errors": 2115,
+      "same_genotype": 1455,
+      "other_genotype_same_serotype": 660,
+      "other_serotype": 0
+    }
+  ],
+  "leave_one_place_out": [
+    {
+      "place": "Thailand",
+      "held_out": 990,
+      "unseen_genotype": 0,
+      "scored": 990,
+      "clusters_removed": 200,
+      "training_left": 2572,
+      "nearest_neighbour: errors": 3,
+      "min_identity_to_training": 0.9609427452087402,
+      "kmer5_logreg: errors": 646
+    },
+    {
+      "place": "Vietnam",
+      "held_out": 331,
+      "unseen_genotype": 0,
+      "scored": 331,
+      "clusters_removed": 53,
+      "training_left": 3423,
+      "nearest_neighbour: errors": 1,
+      "min_identity_to_training": 0.9744107723236084,
+      "kmer5_logreg: errors": 1
+    },
+    {
+      "place": "China",
+      "held_out": 294,
+      "unseen_genotype": 0,
+      "scored": 294,
+      "clusters_removed": 135,
+      "training_left": 2926,
+      "nearest_neighbour: errors": 4,
+      "min_identity_to_training": 0.9542087316513062,
+      "kmer5_logreg: errors": 50
+    },
+    {
+      "place": "Brazil",
+      "held_out": 257,
+      "unseen_genotype": 0,
+      "scored": 257,
+      "clusters_removed": 59,
+      "training_left": 3488,
+      "nearest_neighbour: errors": 0,
+      "min_identity_to_training": 0.973737359046936,
+      "kmer5_logreg: errors": 8
+    },
+    {
+      "place": "Singapore",
+      "held_out": 205,
+      "unseen_genotype": 0,
+      "scored": 205,
+      "clusters_removed": 96,
+      "training_left": 3247,
+      "nearest_neighbour: errors": 0,
+      "min_identity_to_training": 0.9629629850387573,
+      "kmer5_logreg: errors": 27
+    },
+    {
+      "place": "India",
+      "held_out": 197,
+      "unseen_genotype": 0,
+      "scored": 197,
+      "clusters_removed": 83,
+      "training_left": 3507,
+      "nearest_neighbour: errors": 2,
+      "min_identity_to_training": 0.9427609443664551,
+      "kmer5_logreg: errors": 46
+    },
+    {
+      "place": "USA",
+      "held_out": 195,
+      "unseen_genotype": 0,
+      "scored": 195,
+      "clusters_removed": 46,
+      "training_left": 3488,
+      "nearest_neighbour: errors": 0,
+      "min_identity_to_training": 0.973737359046936,
+      "kmer5_logreg: errors": 8
+    },
+    {
+      "place": "Nicaragua",
+      "held_out": 123,
+      "unseen_genotype": 0,
+      "scored": 123,
+      "clusters_removed": 16,
+      "training_left": 3685,
+      "nearest_neighbour: errors": 0,
+      "min_identity_to_training": 0.9757575988769531,
+      "kmer5_logreg: errors": 0
+    }
+  ]
+}

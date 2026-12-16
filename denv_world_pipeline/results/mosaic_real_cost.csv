@@ -1,0 +1,8 @@
+set,n,nominal: answered %,identity 0.95: answered %,nominal + mosaic: answered %
+real test,800,99.875,99.875,99.875
+10% substitutions,800,84.75,0.0,84.75
+5prime 800 bp,800,99.375,99.375,99.375
+middle 800 bp,800,99.875,99.875,99.875
+3prime 800 bp,800,99.875,99.875,99.875
+5prime 500 bp,800,89.625,89.625,89.625
+"other dataset (India, n=1121)",1121,100.0,96.25334522747548,100.0

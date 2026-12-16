@@ -1,0 +1,15 @@
+{
+  "n_sequences": 1121,
+  "top_year": 2017,
+  "top_year_pct": 18.31238779174147,
+  "region_coverage_pct": 40.23193577163247,
+  "region_type": "state",
+  "top_region": "Delhi",
+  "top_region_pct_of_known": 44.789356984478935,
+  "top_lab": "National Institute of Virology",
+  "top_lab_pct_of_known": 18.367346938775512,
+  "by_source": {
+    "GenBank": 911,
+    "GISAID-India": 210
+  }
+}

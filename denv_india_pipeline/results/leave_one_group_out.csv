@@ -1,0 +1,8 @@
+held_out,n_test,clusters_removed_from_training,n_train,test_classes,median_identity_to_training,min_identity_to_training,nearest_neighbour_errors,vq_errors,kmer4_errors
+source=GISAID-India,210,75,744,5/190/14/1,0.98302161693573,0.9526707530021667,0,0,0
+"lab=SRI VENKATESWARA INSTITUTE OF MEDICAL SCIENCES, MICROBIOLOGY",113,39,907,66/6/0/41,0.9636363387107849,0.8848484754562378,0,0,0
+"lab=Post Graduate Institute of Medical Education & Research, RVRDL, Department of Virology",74,22,744,18/34/15/7,0.9892255663871765,0.9831649661064148,0,0,0
+"lab=ICMR-National Institute of Cholera and Enteric Diseases, ICMR-NICED Virus Laboratory",63,60,871,0/0/63/0,0.9830966591835022,0.9229208827018738,0,0,0
+"lab=National Institute of Virology, Dengue and Chikungunya Group",60,27,841,27/0/26/7,0.9905723929405212,0.967003345489502,0,0,0
+"lab=National Institute of Virology, Dengue Group",52,38,941,8/15/16/13,0.9854631423950195,0.9151515364646912,0,0,0
+"lab=Translational Health Science and Technology Institute, Infection and Immunology",45,25,761,13/12/11/9,0.9896408915519714,0.9629629850387573,0,0,0

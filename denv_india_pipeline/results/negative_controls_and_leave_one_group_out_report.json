@@ -1,0 +1,143 @@
+{
+  "folder": "india",
+  "negative_controls": {
+    "as given (first 1,485 nt)": {
+      "n": 317,
+      "answered_by_rule": 0,
+      "answered_by_confidence_only": 186,
+      "upper95_false_answer_rate": 0.0094057461666853,
+      "median_identity": 0.31575387716293335,
+      "max_identity": 0.37052062153816223
+    },
+    "placed in the E-gene frame by local alignment": {
+      "n": 317,
+      "answered_by_rule": 0,
+      "answered_by_confidence_only": 177,
+      "upper95_false_answer_rate": 0.0094057461666853,
+      "median_identity": 0.28871390223503113,
+      "max_identity": 0.3707142770290375
+    }
+  },
+  "leave_one_group_out": [
+    {
+      "held_out": "source=GISAID-India",
+      "n_test": 210,
+      "clusters_removed_from_training": 75,
+      "n_train": 744,
+      "test_classes": "5/190/14/1",
+      "median_identity_to_training": 0.98302161693573,
+      "min_identity_to_training": 0.9526707530021667,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "lab=SRI VENKATESWARA INSTITUTE OF MEDICAL SCIENCES, MICROBIOLOGY",
+      "n_test": 113,
+      "clusters_removed_from_training": 39,
+      "n_train": 907,
+      "test_classes": "66/6/0/41",
+      "median_identity_to_training": 0.9636363387107849,
+      "min_identity_to_training": 0.8848484754562378,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "lab=Post Graduate Institute of Medical Education & Research, RVRDL, Department of Virology",
+      "n_test": 74,
+      "clusters_removed_from_training": 22,
+      "n_train": 744,
+      "test_classes": "18/34/15/7",
+      "median_identity_to_training": 0.9892255663871765,
+      "min_identity_to_training": 0.9831649661064148,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "lab=ICMR-National Institute of Cholera and Enteric Diseases, ICMR-NICED Virus Laboratory",
+      "n_test": 63,
+      "clusters_removed_from_training": 60,
+      "n_train": 871,
+      "test_classes": "0/0/63/0",
+      "median_identity_to_training": 0.9830966591835022,
+      "min_identity_to_training": 0.9229208827018738,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "lab=National Institute of Virology, Dengue and Chikungunya Group",
+      "n_test": 60,
+      "clusters_removed_from_training": 27,
+      "n_train": 841,
+      "test_classes": "27/0/26/7",
+      "median_identity_to_training": 0.9905723929405212,
+      "min_identity_to_training": 0.967003345489502,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "lab=National Institute of Virology, Dengue Group",
+      "n_test": 52,
+      "clusters_removed_from_training": 38,
+      "n_train": 941,
+      "test_classes": "8/15/16/13",
+      "median_identity_to_training": 0.9854631423950195,
+      "min_identity_to_training": 0.9151515364646912,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    },
+    {
+      "held_out": "lab=Translational Health Science and Technology Institute, Infection and Immunology",
+      "n_test": 45,
+      "clusters_removed_from_training": 25,
+      "n_train": 761,
+      "test_classes": "13/12/11/9",
+      "median_identity_to_training": 0.9896408915519714,
+      "min_identity_to_training": 0.9629629850387573,
+      "nearest_neighbour_errors": 0,
+      "vq_errors": 0,
+      "kmer4_errors": 0
+    }
+  ],
+  "pooled": {
+    "lab": {
+      "vq": {
+        "errors": 0,
+        "n": 407,
+        "upper95": 0.007333499257901485
+      },
+      "kmer4": {
+        "errors": 0,
+        "n": 407,
+        "upper95": 0.007333499257901485
+      },
+      "nearest_neighbour": {
+        "errors": 0,
+        "n": 407,
+        "upper95": 0.007333499257901485
+      }
+    },
+    "source": {
+      "vq": {
+        "errors": 0,
+        "n": 210,
+        "upper95": 0.014164123194776604
+      },
+      "kmer4": {
+        "errors": 0,
+        "n": 210,
+        "upper95": 0.014164123194776604
+      },
+      "nearest_neighbour": {
+        "errors": 0,
+        "n": 210,
+        "upper95": 0.014164123194776604
+      }
+    }
+  }
+}

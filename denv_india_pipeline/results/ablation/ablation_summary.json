@@ -1,0 +1,607 @@
+{
+  "dataset": "india",
+  "seeds": 3,
+  "max_epochs": 60,
+  "n_train": 783,
+  "table": [
+    {
+      "variant": "full model (reference)",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "97.0 +/- 1.6",
+      "mut20 %": "72.6 +/- 2.2",
+      "win450 %": "99.8 +/- 0.3",
+      "win300 %": "96.8 +/- 1.2",
+      "test errors": "0.0",
+      "log-loss": "0.026",
+      "params": "105,508"
+    },
+    {
+      "variant": "no SpecAugment",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "96.8 +/- 3.5",
+      "mut20 %": "76.3 +/- 4.5",
+      "win450 %": "99.4 +/- 1.0",
+      "win300 %": "95.5 +/- 0.9",
+      "test errors": "0.0",
+      "log-loss": "0.027",
+      "params": "105,508"
+    },
+    {
+      "variant": "no random-crop augmentation",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "96.1 +/- 1.8",
+      "mut20 %": "75.1 +/- 3.1",
+      "win450 %": "88.6 +/- 8.1",
+      "win300 %": "82.6 +/- 3.6",
+      "test errors": "0.0",
+      "log-loss": "0.028",
+      "params": "105,508"
+    },
+    {
+      "variant": "no label smoothing",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "98.6 +/- 0.9",
+      "mut20 %": "79.3 +/- 4.8",
+      "win450 %": "99.8 +/- 0.3",
+      "win300 %": "98.4 +/- 0.3",
+      "test errors": "0.0",
+      "log-loss": "0.001",
+      "params": "105,508"
+    },
+    {
+      "variant": "no class weights",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "97.8 +/- 1.7",
+      "mut20 %": "72.8 +/- 11.8",
+      "win450 %": "100.0 +/- 0.0",
+      "win300 %": "95.9 +/- 1.6",
+      "test errors": "0.0",
+      "log-loss": "0.015",
+      "params": "105,508"
+    },
+    {
+      "variant": "no group weights",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "97.2 +/- 0.9",
+      "mut20 %": "76.5 +/- 5.4",
+      "win450 %": "99.2 +/- 1.4",
+      "win300 %": "96.8 +/- 0.3",
+      "test errors": "0.0",
+      "log-loss": "0.028",
+      "params": "105,508"
+    },
+    {
+      "variant": "no weight decay",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "97.0 +/- 1.6",
+      "mut20 %": "73.0 +/- 2.9",
+      "win450 %": "99.8 +/- 0.3",
+      "win300 %": "97.0 +/- 1.6",
+      "test errors": "0.0",
+      "log-loss": "0.026",
+      "params": "105,508"
+    },
+    {
+      "variant": "no dropout",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "92.7 +/- 8.2",
+      "mut20 %": "61.7 +/- 12.2",
+      "win450 %": "100.0 +/- 0.0",
+      "win300 %": "95.5 +/- 1.2",
+      "test errors": "0.0",
+      "log-loss": "0.053",
+      "params": "105,508"
+    },
+    {
+      "variant": "1 Transformer layer",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "93.1 +/- 5.1",
+      "mut20 %": "59.8 +/- 12.4",
+      "win450 %": "97.8 +/- 1.4",
+      "win300 %": "92.1 +/- 2.9",
+      "test errors": "0.0",
+      "log-loss": "0.027",
+      "params": "55,524"
+    },
+    {
+      "variant": "4 Transformer layers",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "96.6 +/- 2.4",
+      "mut20 %": "67.1 +/- 5.6",
+      "win450 %": "100.0 +/- 0.0",
+      "win300 %": "95.9 +/- 1.2",
+      "test errors": "0.0",
+      "log-loss": "0.032",
+      "params": "205,476"
+    },
+    {
+      "variant": "model width 32",
+      "test %": "74.8 +/- 43.7",
+      "novel %": "73.8 +/- 45.4",
+      "mut10 %": "70.6 +/- 40.2",
+      "mut20 %": "52.7 +/- 25.4",
+      "win450 %": "65.9 +/- 36.9",
+      "win300 %": "58.2 +/- 30.7",
+      "test errors": "42.7",
+      "log-loss": "0.603",
+      "params": "27,668"
+    },
+    {
+      "variant": "model width 128",
+      "test %": "99.0 +/- 1.7",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "88.4 +/- 11.6",
+      "mut20 %": "62.7 +/- 14.9",
+      "win450 %": "96.4 +/- 5.6",
+      "win300 %": "89.3 +/- 7.8",
+      "test errors": "1.7",
+      "log-loss": "0.039",
+      "params": "411,716"
+    },
+    {
+      "variant": "no positional encoding",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "97.2 +/- 0.9",
+      "mut20 %": "65.1 +/- 4.7",
+      "win450 %": "99.8 +/- 0.3",
+      "win300 %": "95.7 +/- 3.4",
+      "test errors": "0.0",
+      "log-loss": "0.025",
+      "params": "105,508"
+    },
+    {
+      "variant": "4-mer tokens instead of VQ codes",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "99.6 +/- 0.7",
+      "mut20 %": "90.1 +/- 0.9",
+      "win450 %": "100.0 +/- 0.0",
+      "win300 %": "98.8 +/- 1.0",
+      "test errors": "0.0",
+      "log-loss": "0.028",
+      "params": "118,820"
+    },
+    {
+      "variant": "bag of VQ codes (no order)",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "93.1 +/- 1.2",
+      "mut20 %": "53.5 +/- 0.7",
+      "win450 %": "99.4 +/- 0.6",
+      "win300 %": "94.1 +/- 2.7",
+      "test errors": "0.0",
+      "log-loss": "0.080",
+      "params": "12,036"
+    },
+    {
+      "variant": "1D CNN on VQ codes",
+      "test %": "100.0 +/- 0.0",
+      "novel %": "100.0 +/- 0.0",
+      "mut10 %": "100.0 +/- 0.0",
+      "mut20 %": "77.3 +/- 5.1",
+      "win450 %": "100.0 +/- 0.0",
+      "win300 %": "97.0 +/- 2.7",
+      "test errors": "0.0",
+      "log-loss": "0.013",
+      "params": "81,476"
+    },
+    {
+      "variant": "nearest-neighbour (identity lookup)",
+      "test %": "100.0",
+      "novel %": "100.0",
+      "mut10 %": "100.0",
+      "mut20 %": "100.0",
+      "win450 %": "100.0",
+      "win300 %": "100.0",
+      "test errors": "0",
+      "log-loss": "-",
+      "params": "-"
+    },
+    {
+      "variant": "5-mer logistic regression",
+      "test %": "88.2",
+      "novel %": "100.0",
+      "mut10 %": "87.6",
+      "mut20 %": "61.5",
+      "win450 %": "88.2",
+      "win300 %": "88.2",
+      "test errors": "20",
+      "log-loss": "-",
+      "params": "-"
+    }
+  ],
+  "findings": [
+    {
+      "variant": "model width 32",
+      "hard_test_change_points": -29.03,
+      "seed_spread_points": 36.42,
+      "clear_difference": false
+    },
+    {
+      "variant": "model width 128",
+      "hard_test_change_points": -5.88,
+      "seed_spread_points": 9.56,
+      "clear_difference": false
+    },
+    {
+      "variant": "bag of VQ codes (no order)",
+      "hard_test_change_points": -5.25,
+      "seed_spread_points": 1.94,
+      "clear_difference": true
+    },
+    {
+      "variant": "no random-crop augmentation",
+      "hard_test_change_points": -4.77,
+      "seed_spread_points": 4.47,
+      "clear_difference": false
+    },
+    {
+      "variant": "1 Transformer layer",
+      "hard_test_change_points": -4.69,
+      "seed_spread_points": 6.32,
+      "clear_difference": false
+    },
+    {
+      "variant": "no dropout",
+      "hard_test_change_points": -3.27,
+      "seed_spread_points": 6.71,
+      "clear_difference": false
+    },
+    {
+      "variant": "no positional encoding",
+      "hard_test_change_points": -1.7,
+      "seed_spread_points": 2.97,
+      "clear_difference": false
+    },
+    {
+      "variant": "4 Transformer layers",
+      "hard_test_change_points": -1.34,
+      "seed_spread_points": 3.09,
+      "clear_difference": false
+    },
+    {
+      "variant": "no class weights",
+      "hard_test_change_points": 0.04,
+      "seed_spread_points": 5.54,
+      "clear_difference": false
+    },
+    {
+      "variant": "no weight decay",
+      "hard_test_change_points": 0.12,
+      "seed_spread_points": 2.13,
+      "clear_difference": false
+    },
+    {
+      "variant": "no SpecAugment",
+      "hard_test_change_points": 0.36,
+      "seed_spread_points": 2.93,
+      "clear_difference": false
+    },
+    {
+      "variant": "no group weights",
+      "hard_test_change_points": 0.71,
+      "seed_spread_points": 2.85,
+      "clear_difference": false
+    },
+    {
+      "variant": "1D CNN on VQ codes",
+      "hard_test_change_points": 1.62,
+      "seed_spread_points": 2.91,
+      "clear_difference": false
+    },
+    {
+      "variant": "no label smoothing",
+      "hard_test_change_points": 1.97,
+      "seed_spread_points": 2.59,
+      "clear_difference": false
+    },
+    {
+      "variant": "4-mer tokens instead of VQ codes",
+      "hard_test_change_points": 4.46,
+      "seed_spread_points": 1.51,
+      "clear_difference": true
+    }
+  ],
+  "learning_curve": [
+    {
+      "fraction": 0.05,
+      "n_train": 40.0,
+      "acc_test": 0.2761,
+      "acc_novel": 0.2857,
+      "acc_mut20": 0.2663,
+      "acc_win300": 0.2801
+    },
+    {
+      "fraction": 0.1,
+      "n_train": 83.6667,
+      "acc_test": 0.3649,
+      "acc_novel": 0.3571,
+      "acc_mut20": 0.3432,
+      "acc_win300": 0.3471
+    },
+    {
+      "fraction": 0.25,
+      "n_train": 201.6667,
+      "acc_test": 0.6213,
+      "acc_novel": 0.5476,
+      "acc_mut20": 0.428,
+      "acc_win300": 0.5404
+    },
+    {
+      "fraction": 0.5,
+      "n_train": 397.3333,
+      "acc_test": 1.0,
+      "acc_novel": 1.0,
+      "acc_mut20": 0.7515,
+      "acc_win300": 0.8895
+    },
+    {
+      "fraction": 1.0,
+      "n_train": 783.0,
+      "acc_test": 1.0,
+      "acc_novel": 1.0,
+      "acc_mut20": 0.7318,
+      "acc_win300": 0.9684
+    }
+  ],
+  "ensemble_size": [
+    {
+      "ensemble_size": 1,
+      "acc_test": 1.0,
+      "acc_novel": 1.0,
+      "acc_mut20": 0.7515,
+      "acc_win300": 0.9645
+    },
+    {
+      "ensemble_size": 2,
+      "acc_test": 1.0,
+      "acc_novel": 1.0,
+      "acc_mut20": 0.8698,
+      "acc_win300": 1.0
+    },
+    {
+      "ensemble_size": 3,
+      "acc_test": 1.0,
+      "acc_novel": 1.0,
+      "acc_mut20": 0.858,
+      "acc_win300": 1.0
+    }
+  ],
+  "refusal_rule": [
+    {
+      "rule": "1 confidence only",
+      "input": "real test",
+      "n": 169,
+      "answered_pct": 100.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "2 + ensemble agreement",
+      "input": "real test",
+      "n": 169,
+      "answered_pct": 100.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "3 + similarity to training data",
+      "input": "real test",
+      "n": 169,
+      "answered_pct": 100.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "4 + enough sequence (full rule)",
+      "input": "real test",
+      "n": 169,
+      "answered_pct": 100.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "1 confidence only",
+      "input": "mutated 10%",
+      "n": 169,
+      "answered_pct": 100.0,
+      "wrong_answers_given": 2.0
+    },
+    {
+      "rule": "2 + ensemble agreement",
+      "input": "mutated 10%",
+      "n": 169,
+      "answered_pct": 92.899,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "3 + similarity to training data",
+      "input": "mutated 10%",
+      "n": 169,
+      "answered_pct": 92.899,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "4 + enough sequence (full rule)",
+      "input": "mutated 10%",
+      "n": 169,
+      "answered_pct": 92.899,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "1 confidence only",
+      "input": "mutated 20%",
+      "n": 169,
+      "answered_pct": 86.982,
+      "wrong_answers_given": 16.0
+    },
+    {
+      "rule": "2 + ensemble agreement",
+      "input": "mutated 20%",
+      "n": 169,
+      "answered_pct": 43.195,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "3 + similarity to training data",
+      "input": "mutated 20%",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "4 + enough sequence (full rule)",
+      "input": "mutated 20%",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "1 confidence only",
+      "input": "window 450 bp",
+      "n": 169,
+      "answered_pct": 100.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "2 + ensemble agreement",
+      "input": "window 450 bp",
+      "n": 169,
+      "answered_pct": 99.408,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "3 + similarity to training data",
+      "input": "window 450 bp",
+      "n": 169,
+      "answered_pct": 99.408,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "4 + enough sequence (full rule)",
+      "input": "window 450 bp",
+      "n": 169,
+      "answered_pct": 93.491,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "1 confidence only",
+      "input": "window 300 bp",
+      "n": 169,
+      "answered_pct": 100.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "2 + ensemble agreement",
+      "input": "window 300 bp",
+      "n": 169,
+      "answered_pct": 91.124,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "3 + similarity to training data",
+      "input": "window 300 bp",
+      "n": 169,
+      "answered_pct": 91.124,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "4 + enough sequence (full rule)",
+      "input": "window 300 bp",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": 0.0
+    },
+    {
+      "rule": "1 confidence only",
+      "input": "shuffled bases",
+      "n": 169,
+      "answered_pct": 75.74,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "2 + ensemble agreement",
+      "input": "shuffled bases",
+      "n": 169,
+      "answered_pct": 14.793,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "3 + similarity to training data",
+      "input": "shuffled bases",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "4 + enough sequence (full rule)",
+      "input": "shuffled bases",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "1 confidence only",
+      "input": "random bases",
+      "n": 169,
+      "answered_pct": 69.822,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "2 + ensemble agreement",
+      "input": "random bases",
+      "n": 169,
+      "answered_pct": 7.692,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "3 + similarity to training data",
+      "input": "random bases",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "4 + enough sequence (full rule)",
+      "input": "random bases",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "1 confidence only",
+      "input": "recombinant-like",
+      "n": 169,
+      "answered_pct": 98.225,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "2 + ensemble agreement",
+      "input": "recombinant-like",
+      "n": 169,
+      "answered_pct": 62.13,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "3 + similarity to training data",
+      "input": "recombinant-like",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": NaN
+    },
+    {
+      "rule": "4 + enough sequence (full rule)",
+      "input": "recombinant-like",
+      "n": 169,
+      "answered_pct": 0.0,
+      "wrong_answers_given": NaN
+    }
+  ]
+}

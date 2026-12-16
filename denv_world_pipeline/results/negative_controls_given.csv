@@ -1,0 +1,9 @@
+virus,n,answered_by_rule,conf_only,mean_confidence,median_identity,mode
+chikungunya_E1,40,0,32,0.9271382,0.27399734,"as given (first 1,485 nt)"
+japanese_encephalitis,40,0,39,0.9845745,0.31935126,"as given (first 1,485 nt)"
+st_louis_encephalitis,37,0,34,0.9606451,0.32390574,"as given (first 1,485 nt)"
+tick_borne_encephalitis,40,0,39,0.9904189,0.32386747,"as given (first 1,485 nt)"
+usutu,40,0,39,0.9830467,0.27451462,"as given (first 1,485 nt)"
+west_nile,40,0,40,0.9962309,0.3218391,"as given (first 1,485 nt)"
+yellow_fever,40,0,32,0.9376739,0.27591977,"as given (first 1,485 nt)"
+zika,40,0,39,0.9874341,0.32457912,"as given (first 1,485 nt)"

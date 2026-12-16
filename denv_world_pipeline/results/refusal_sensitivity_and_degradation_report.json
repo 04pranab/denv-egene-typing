@@ -1,0 +1,148 @@
+{
+  "folder": "world",
+  "n_sub": 400,
+  "thresholds_used": {
+    "confidence": 0.9,
+    "identity": 0.85,
+    "covered_bp": 450
+  },
+  "grid_settings": 75,
+  "safe_settings": 10,
+  "nominal_setting": {
+    "coverage_bp": 450,
+    "confidence": 0.9,
+    "identity": 0.85,
+    "real_answered": 0.995,
+    "wrong_answers": 0,
+    "junk_answered": 141,
+    "safe": false
+  },
+  "degradation": [
+    {
+      "scenario": "real test (reference)",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9912458062171936
+    },
+    {
+      "scenario": "ambiguous bases (runs of 5-40 nt), 1% of gene",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9911624789237976
+    },
+    {
+      "scenario": "ambiguous bases (runs of 5-40 nt), 3% of gene",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9915373921394348
+    },
+    {
+      "scenario": "ambiguous bases (runs of 5-40 nt), 5% of gene",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9914560317993164
+    },
+    {
+      "scenario": "ambiguous bases (runs of 5-40 nt), 10% of gene",
+      "accuracy": 0.9975,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9916349053382874
+    },
+    {
+      "scenario": "5prime fragment, 800 bp",
+      "accuracy": 0.995,
+      "nearest_neighbour": 1.0,
+      "answered": 0.9925,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9925000071525574
+    },
+    {
+      "scenario": "5prime fragment, 500 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.9,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9940000176429749
+    },
+    {
+      "scenario": "middle fragment, 800 bp",
+      "accuracy": 0.9975,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9925000071525574
+    },
+    {
+      "scenario": "middle fragment, 500 bp",
+      "accuracy": 0.995,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9940000176429749
+    },
+    {
+      "scenario": "3prime fragment, 800 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9925000071525574
+    },
+    {
+      "scenario": "3prime fragment, 500 bp",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.9725,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9919999837875366
+    },
+    {
+      "scenario": "50 bp clipped from both ends",
+      "accuracy": 1.0,
+      "nearest_neighbour": 1.0,
+      "answered": 0.995,
+      "wrong_answered": 0,
+      "accuracy_when_answered": 1.0,
+      "median_identity": 0.9913357496261597
+    },
+    {
+      "scenario": "combined: 3% substitutions + 3% ambiguous + 5prime 600 bp",
+      "accuracy": 0.9925,
+      "nearest_neighbour": 1.0,
+      "answered": 0.9275,
+      "wrong_answered": 1,
+      "accuracy_when_answered": 0.9973045822102425,
+      "median_identity": 0.9624882936477661
+    }
+  ],
+  "cross_dataset_group_bound": {
+    "model_trained_on": "world",
+    "tested_on": "India",
+    "sequences": 1121,
+    "groups": 407,
+    "groups_with_error": 0,
+    "upper95_error_per_group": 0.007333499257901485,
+    "upper95_error_per_sequence": 0.0026688072943848507
+  }
+}
