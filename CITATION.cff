@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the archived release using the DOI below."
+title: "DENV E-Gene Typing: A Computational Framework for Dengue Serotype and Genotype Assignment"
+type: software
+authors:
+  - family-names: Mohanty
+    given-names: Om Pranab
+    orcid: "https://orcid.org/0009-0002-1773-971X"
+    affiliation: "Sri Sathya Sai Institute of Higher Learning"
+doi: "10.5281/zenodo.25268542"
+url: "https://github.com/04pranab/denv-egene-typing"
+repository-code: "https://github.com/04pranab/denv-egene-typing"
+license: MIT
+abstract: >-
+  Research software for dengue virus serotype assignment and genotype and
+  lineage exploration from complete envelope (E) gene sequences. The
+  repository includes India-specific and non-India pipelines, sequence
+  quality control, redundancy-aware evaluation, learned classifiers,
+  nearest-neighbour and k-mer baselines, abstention experiments, and a
+  technical report. This is a computational research prototype and is not
+  a clinically validated diagnostic system.
+keywords:
+  - dengue virus
+  - DENV
+  - envelope gene
+  - serotype classification
+  - genotype assignment
+  - bioinformatics
+  - machine learning
+  - sequence analysis
+  - reproducible research
