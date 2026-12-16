@@ -1,240 +1,295 @@
-# Technical Report: Dengue Virus E-Gene Typing, Abstention and Genotype/Lineage Evaluation
+# Technical Report: Dengue Serotype and Genotype Assignment from the Envelope Gene
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/04pranab/denv-egene-typing/releases) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-orange?logo=jupyter&logoColor=white)](https://jupyter.org/) [![Research](https://img.shields.io/badge/status-research%20prototype-informational)](TECHNICAL_REPORT.md)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/04pranab/denv-egene-typing/releases) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-orange?logo=jupyter&logoColor=white)](https://jupyter.org/) [![Research](https://img.shields.io/badge/status-research%20prototype-informational)](README.md)
 
-**Repository:** 04pranab/denv-egene-typing  
-**Status:** Research prototype with executed notebooks and saved result artefacts  
-**DOI:** Not yet assigned  
-**Scope:** DENV serotype assignment from complete envelope (E) genes; India/global transfer; input-quality abstention; exploratory sequence generation; genotype/lineage evaluation; India-only epidemiological context analysis.
+**Project:** DENV E-Gene Typing  
+**Author:** Om Pranab Mohanty  
+**Affiliation:** B.S. (Hons. with Research) in Mathematical Sciences and Computing, DMACS, Sri Sathya Sai Institute of Higher Learning, Sri Sathya Sai District, Andhra Pradesh, India  
+**Repository:** [04pranab/denv-egene-typing](https://github.com/04pranab/denv-egene-typing)  
+**Report basis:** Research manuscript dated 16 December 2026 and the repository's associated notebooks and result artefacts  
+**Release target:** v1.0.0  
+**DOI:** Not assigned  
+**Research status:** Computational research prototype; not a clinical diagnostic tool
 
 ---
 
 ## Abstract
 
-This project evaluates sequence-based dengue virus (DENV) typing using the complete envelope (E) gene. It maintains two geographically separated serotype pipelines: an India collection combining GenBank and GISAID records, and a non-India collection based on GISAID EpiArbo records. Both pipelines extract a serotype-specific RefSeq E-gene interval, audit sequence labels, remove exact duplicates, group near-identical sequences at 99% identity, cap the contribution of each group and split whole groups between training, validation and test partitions. A convolutional vector-quantised variational autoencoder (VQ-VAE) compresses each E gene into a discrete representation, followed by a small Transformer ensemble for four-way serotype classification. Nearest-neighbour sequence identity and k-mer logistic regression provide non-neural baselines.
+Dengue virus (DENV) serotype assignment from sequence data can appear deceptively easy when highly similar records from the same outbreak or surveillance programme are randomly distributed across training and test sets. This study evaluates serotype assignment from the complete envelope (E) gene using group-aware splits, temporal hold-outs, cross-dataset transfer, pooled grouped cross-validation and comparisons with simple sequence-based baselines. It also examines whether a model should abstain when an input is incomplete, unfamiliar, non-dengue or potentially mosaic, and whether the same approaches can support genotype and major-lineage assignment.
 
-The saved results report 100% accuracy on the India held-out group test (169/169) and the world held-out group test (1,349/1,349). Cross-dataset experiments report zero errors on 29,467 non-India sequences for the India-trained model and zero errors on 1,121 Indian sequences for the world-trained model. Five-fold grouped cross-validation reports zero VQ-classifier errors across 407 India groups and 1,763 world groups. These results are strong within the available public sequence collections, but they do not establish clinical reliability. Crucially, nearest-neighbour lookup reaches the same serotype performance in the principal evaluations, so the current evidence does not show that the neural classifier improves on a simpler sequence-identity method.
+Three sequence collections were analysed. The primary India collection contained 1,121 sequences after exact-duplicate removal, 99%-identity clustering and a maximum of 20 sequences per cluster. The non-India collection contained 8,852 sequences after the same redundancy controls. A separate GenBank collection for genotype and lineage evaluation contained 3,898 complete E genes from 96 countries and 837 groups. Whole 99%-identity groups were kept within a single partition.
 
-The project also implements a refusal rule using calibrated model confidence, nearest-training-sequence identity and minimum covered sequence length, supplemented by a sliding-window mosaic screen. The rule declines all 317 tested non-dengue envelope controls. Synthetic chimeras with at least 20% foreign sequence are declined in the reported mosaic experiments. However, the world combined-damage experiment contains one accepted wrong answer, and synthetic chimera performance does not establish comprehensive detection of natural recombination.
+A vector-quantised autoencoder (VQ-VAE) encoded E genes into 371 discrete positions, followed by a Transformer classifier. The Transformer was compared with nearest-neighbour identity lookup and 5-mer logistic regression. The Transformer made no errors on the India held-out group test (169/169) or the non-India held-out group test (1,349/1,349). Temporal hold-outs, cross-dataset transfer and pooled grouped cross-validation also showed no serotype errors for the VQ model. However, nearest-neighbour lookup achieved the same principal serotype results, and the 5-mer baseline was also error-free in most of these evaluations. The experiments therefore do not demonstrate a meaningful accuracy advantage for the learned classifier.
 
-A separate GenBank evaluation contains 3,898 complete E genes from 96 countries and 837 99%-identity groups. Nearest-neighbour lookup reaches 99.66% accuracy across 15 evaluable genotypes and 99.62% across 37 evaluable major lineages. The learned Transformer is substantially weaker, reaching 56.94% and 37.76%. The India-only epidemiological forecasting analysis has 19 evaluation pairs and does not beat its climatological comparator. The strongest demonstrated elements are therefore reference-guided preprocessing, leakage-aware evaluation, simple sequence-similarity baselines and explicit abstention. The neural genotype/lineage models and forecasting component require substantial further work.
+A refusal rule combined calibrated confidence, ensemble agreement, nearest-training-sequence identity and minimum coverage. It answered none of 317 real non-dengue envelope controls. A further window-wise mosaic check declined all 27,132 tested synthetic chimeras containing at least 20% foreign sequence, without declining real sequences in the reported evaluation. It did not reliably detect foreign fragments of 10% or less, and one wrong answer occurred in a combined worst-case damage test.
 
-## 1. Research questions and intended contribution
+For genotype and major-lineage assignment, nearest-neighbour lookup achieved 99.66% accuracy across 15 evaluable genotypes and 99.62% across 37 evaluable major lineages in grouped cross-validation. The Transformer achieved approximately 57% and 38%, respectively. The learned model was therefore substantially weaker than lookup for these finer labels. Finally, an India-only forecasting analysis did not outperform its climatological comparator.
 
-The project addresses five questions:
+The central result is not that a neural network has surpassed existing sequence-similarity methods. Rather, the study demonstrates the importance of leakage-aware evaluation, simple baselines, domain checks and explicit abstention. The findings apply to the specific complete-E-gene collections and evaluation protocols described here. They do not establish clinical validity, prospective surveillance performance or reliable typing of short amplicons and unrepresented lineages.
 
-1. Can complete E-gene sequences be assigned to DENV-1 through DENV-4 using a reproducible processing and classification pipeline?
-2. Do the results persist when near-identical sequences are prevented from crossing train, validation and test boundaries?
-3. Does a model trained on one geographic collection transfer to the other without retraining?
-4. Can the system decline incomplete, unfamiliar, non-dengue or potentially mosaic inputs instead of forcing a label?
-5. Do the same representations and models support finer genotype and major-lineage assignment?
+## 1. Background and research questions
 
-The methodological contribution is not simply a Transformer classifier. It is the combination of reference-guided E-gene extraction, sequence-label auditing, group-aware evaluation, explicit simple baselines and selective prediction. The results also reveal two important negative findings: the neural model has not demonstrated an advantage over nearest-neighbour lookup for serotyping, and the learned models are poor at genotype/lineage assignment relative to nearest-neighbour lookup.
+Dengue is caused by four antigenically distinct serotypes, DENV-1 through DENV-4. Serotype assignment is a well-established sequence-analysis task, and alignment-based methods already perform strongly on suitable viral sequence data. Consequently, a high accuracy figure for a new classifier is not informative by itself. It must be evaluated against simple alternatives and under a split design that prevents closely related sequences from appearing in both training and evaluation partitions.
 
-## 2. Data sources and dataset accounting
+Public viral sequence collections have two particular complications:
 
-### 2.1 India collection
+1. **Clustered submissions:** sequences from an outbreak, laboratory or surveillance programme may be near-identical. Random row-level splitting can place near-duplicates in both training and test sets, inflating apparent generalisation.
+2. **Unrestricted predictions:** a conventional classifier can return a confident label for inputs that are truncated, heavily mutated, non-dengue or otherwise outside its training distribution.
 
-The India collection pools GenBank India records and GISAID India EpiArbo sequences. The preprocessing report records 5,899 GenBank records, of which 5,194 pass the initial metadata/sequence validity check, and 7,193 GISAID India records. The notebook reports 12,387 labelled records. Complete E-gene extraction and subsequent quality control produce 1,121 sequences. After exact-copy removal and 99%-identity clustering with a maximum of 20 distinct sequences retained per group, the modelling collection contains 1,121 sequences across 407 groups. The split is 783 training, 169 validation and 169 test sequences.
+The study asks:
 
-### 2.2 World collection
+1. How accurately can the complete DENV E gene be assigned to a serotype when entire clusters of near-identical sequences are withheld?
+2. Does a Transformer improve on nearest-neighbour identity lookup or a 5-mer logistic-regression baseline?
+3. Do results persist under temporal hold-out, cross-dataset transfer and pooled group-level cross-validation?
+4. Can explicit rules decline inputs that should not receive a serotype assignment?
+5. Do the same methods support genotype and major-lineage assignment under group-aware evaluation?
+6. Do Indian public sequence records provide a sufficiently representative basis for descriptive epidemiological comparisons or dominant-serotype forecasting?
 
-The world collection is built from GISAID records after removing India records. The preprocessing report records 69,656 downloaded records, 7,211 India records excluded, and 62,410 labelled records entering the relevant processing stage. Complete E-gene extraction yields 52,137 sequences. Exact-copy removal produces 29,467 distinct sequences; the per-group cap reduces the modelling collection to 8,852 sequences in 1,763 groups. The split is 6,152 training, 1,351 validation and 1,349 test sequences. The collection spans 135 countries in the preprocessing report.
+The work is deliberately framed around complete E-gene sequence analysis. It does not evaluate clinical diagnosis, patient-level risk, short diagnostic amplicons or whole-genome phylogenetic reconstruction.
 
-| Quantity | India | World, India excluded |
-|---|---:|---:|
-| Labelled input records | 12,387 | 62,410 |
-| Complete E genes | 1,121 | 52,137 |
-| Distinct sequences before group cap | 1,121 | 29,467 |
-| Final modelling sequences | 1,121 | 8,852 |
-| 99%-identity groups | 407 | 1,763 |
-| Training / validation / test | 783 / 169 / 169 | 6,152 / 1,351 / 1,349 |
+## 2. Data sources and sequence construction
 
-These are public sequence collections, not population-representative samples of dengue infections. They reflect availability, publication and submission practices, surveillance intensity, temporal coverage and source-database access conditions.
+### 2.1 Primary India and non-India collections
 
-### 2.3 RefSeq reference records
+Indian sequences were obtained from GenBank and GISAID. The non-India collection used records from the same source databases for countries other than India. Serotype labels were taken from source records and audited against the serotype-specific reference sequence. GISAID data were used under the applicable access terms and are not redistributed in this repository.
 
-Four NCBI RefSeq GenBank records are included:
+The E gene was extracted by aligning records to the corresponding NCBI RefSeq coding region:
 
-| Serotype | Accession | E-gene length |
+| Serotype | RefSeq accession | Complete E-gene length |
 |---|---|---:|
 | DENV-1 | NC_001477.1 | 1,485 bp |
 | DENV-2 | NC_001474.2 | 1,485 bp |
 | DENV-3 | NC_001475.2 | 1,479 bp |
 | DENV-4 | NC_002640.1 | 1,485 bp |
 
-The E-gene coordinates are obtained from annotated envelope-protein features. Model inputs are padded to 1,485 positions; DENV-3 therefore has six padding positions relative to the longest E-gene length.
+A record was retained for the primary complete-E-gene analysis only when the complete target region was covered, no insertion/deletion altered the target length, reference similarity was adequate, no more than 5% of E-gene positions were ambiguous, and no internal stop codon was present. Conflicting serotype labels were removed (India: 0; non-India: 20). The label audit also identified records located in a file for a different serotype from their own label (India: 7; non-India: 69).
 
-### 2.4 Redistribution and data access
+### 2.2 Dataset accounting
 
-The repository contains notebooks, small metadata/accounting tables, public RefSeq reference records, selected processed summaries and evaluation outputs. It intentionally excludes GISAID sequences and files derived from them, including the main processed NumPy arrays. GISAID EpiArbo access requires the user's own authorised access and compliance with the applicable terms. Trained model weights are also not distributed; the notebooks retrain the VQ-VAE and classifier.
+The manuscript's data accounting is summarised below. The counts at each stage represent different processing states and should not be conflated.
 
-The genotype/lineage notebook downloads GenBank records by accession in resumable batches. The India forecasting notebook requires external ERA5 and Multivariate ENSO Index data. Reproduction therefore requires obtaining the same permitted source data and documenting retrieval dates and accession lists.
-
-## 3. Sequence preprocessing and quality control
-
-### 3.1 Serotype label audit
-
-Serotype labels from metadata or FASTA headers are checked against the corresponding serotype-specific RefSeq E-gene reference. This avoids accepting a record's filename or metadata label without sequence-level plausibility checks. Conflicts and failed records are counted and recorded.
-
-### 3.2 Complete E-gene extraction
-
-The preprocessing notebook uses the annotated E-gene reference interval and local sequence alignment to identify the target region. The configured checks require:
-
-- complete E-gene length, with zero tolerance for a length-changing insertion/deletion;
-- alignment coverage of at least 98% of the reference E gene;
-- alignment score of at least 70% of a perfect-match score;
-- no internal stop codon in the translated E-gene reading frame;
-- no more than 5% ambiguous bases under the configured sequence-quality check.
-
-The reference length is 1,479 bp for DENV-3 and 1,485 bp for the other serotypes. Extracted sequences are padded to 1,485 positions. These strict criteria mean partial E-gene amplicons and other genomic regions are not equivalent inputs to the primary classifier.
-
-The India preprocessing report records 6,289 successful extractions from the available candidates before subsequent deduplication, alongside rejections for short sequences, low similarity to the serotype reference, excessive ambiguous bases, incomplete alignment coverage, internal stop codons, length-changing indels and incomplete sequence ends. The world report records 52,137 successful extractions and corresponding rejection categories. Exact counts are retained in each pipeline's data/processed/preprocessing_report.json.
-
-### 3.3 Redundancy control and group-level splitting
-
-Exact sequence duplicates are removed before model splitting. Distinct sequences are then grouped by a centre-based greedy procedure at 99% nucleotide identity, separately by serotype. A maximum of 20 distinct sequences is retained per group to reduce domination by a large outbreak or submission cluster.
-
-Entire groups, rather than individual sequence rows, are assigned to 70% training, 15% validation and 15% test partitions. Notebook assertions check that a 99%-identity group does not cross partitions. This is stronger than a random row-level split, although it does not guarantee independence at every phylogenetic, laboratory, temporal or epidemiological level.
-
-### 3.4 Class balance
-
-The collections are class-imbalanced. The notebooks compute class weights for training. The India training split contains 190 DENV-1, 314 DENV-2, 187 DENV-3 and 92 DENV-4 sequences. The world training split contains 1,544 DENV-1, 1,694 DENV-2, 1,040 DENV-3 and 874 DENV-4 sequences according to the notebook accounting. Group-size-aware sample weighting is also used in the India classifier implementation.
-
-## 4. Model architecture
-
-### 4.1 VQ-VAE representation
-
-The VQ-VAE converts nucleotide sequences into a shorter sequence of discrete codebook indices. Nucleotide tokens are embedded and passed through one-dimensional convolutional layers with stride-two downsampling. Latent vectors are quantised by an exponential-moving-average (EMA) vector quantiser. The decoder uses transposed one-dimensional convolutions to reconstruct the input representation.
-
-| Parameter | Recorded value |
-|---|---:|
-| Input length | 1,485 positions |
-| Codebook size | 48 |
-| Code vector dimension | 64 |
-| Compressed positions | 371 |
-| Approximate downsampling | 4:1 |
-| VQ-VAE parameters | 247,302 |
-| India training epochs | 80 |
-| Batch size on recorded GPU run | 32 |
-| Learning rate | 0.002 |
-
-The quantiser uses EMA updates and a staleness-based dead-code revival mechanism. The recorded India run reports 100% codebook usage. Reconstruction identity on 50 held-out sequences has a mean of 99.0%, ranging from 96.4% to 99.9%. This measures reconstruction fidelity, not biological validity of generated sequences.
-
-### 4.2 Exploratory sequence generation
-
-The VQ-VAE notebook also creates candidate sequences by taking a real training sequence's code sequence, replacing a random 5% to 30% of positions with codes from a second sequence, and decoding the result. This is an exploratory latent crossover procedure, not a validated viral evolution model.
-
-The India run generated 100 candidates, including 17 cross-serotype mixtures. The notebook reports median identity of 98.2% to the nearest real training sequence, but only 63 of 100 generated sequences had no stop codons. Candidates are synthetic outputs, not observed viruses, new isolates or evidence of viability.
-
-### 4.3 Serotype Transformer ensemble
-
-The serotype classifier receives the 371-position VQ code sequence. It uses a classification token (CLS), token embeddings, positional encoding and a Transformer encoder. The recorded architecture has a 64-dimensional model representation, four attention heads and two encoder layers. A feed-forward classification head maps the CLS representation to four serotype logits. Each member has 105,508 trainable parameters.
-
-Three independently seeded members are trained. The ensemble averages member logits; disagreement between members is retained as an uncertainty signal. Training uses AdamW with learning rate 3 × 10^-4, weight decay 0.01, label smoothing 0.05, dropout, a cosine learning-rate schedule and early stopping. SpecAugment-style masking and random-window/crop augmentation are used. Training runs for up to 120 epochs subject to early stopping.
-
-Temperature scaling is fitted on the validation set only. Test and external data are not used to fit the calibration temperature. The saved temperatures are approximately 0.242 for the India run and 0.246 for the world run.
-
-### 4.4 Baselines
-
-Two serotype baselines are evaluated:
-
-1. **Nearest-neighbour identity:** assign the serotype of the most similar training sequence using nucleotide identity over comparable valid positions.
-2. **5-mer logistic regression:** represent each sequence by normalised 5-mer frequencies and fit a multinomial logistic regression classifier.
-
-For genotype and lineage, the notebook compares nearest-neighbour lookup, 5-mer logistic regression and a separate two-layer Transformer operating on 4-mer tokens. The 4-mer approach avoids fitting a learned sequence encoder on the genotype/lineage evaluation examples.
-
-## 5. Evaluation design
-
-The notebooks report several complementary evaluation settings:
-
-- **Held-out group test:** the test partition consists of 99%-identity groups withheld from training and validation.
-- **Temporal hold-out:** later collection years are held out for an additional test.
-- **Cross-dataset transfer:** a model trained on one geographic collection is evaluated on the other without retraining.
-- **Pooled grouped cross-validation:** five folds are formed at the 99%-identity group level.
-- **Leave-one-source/laboratory/country-out:** groups touched by a held-out source or geographic unit are removed from training before evaluation.
-- **Negative controls:** real envelope genes from eight other flaviviruses and alphaviruses are tested as out-of-domain inputs.
-- **Synthetic stress tests:** substitutions, ambiguous bases, fragments, clipped ends, shuffled/random sequences and recombinant-like mixtures are used to examine model behaviour.
-- **Ablation:** 16 variants are compared across architecture, tokenisation and training choices.
-- **Uncertainty bounds:** exact binomial (Clopper-Pearson) upper error bounds are reported, including group-level bounds where the group is the evaluation unit.
-
-Zero errors on a finite test set do not prove zero population error. Bounds depend on the number and independence of tested groups. Public sequence datasets may contain dependencies beyond those removed by the 99%-identity clustering.
-
-## 6. Serotype results
-
-### 6.1 Held-out group tests
-
-| Evaluation | India pipeline | World pipeline |
+| Processing stage | India | Non-India |
 |---|---:|---:|
-| Held-out sequences | 169 | 1,349 |
-| Correct | 169 | 1,349 |
-| Accuracy | 100% | 100% |
-| Macro-F1 | 1.000 | 1.000 |
-| Macro ROC-AUC | 1.000 | 1.000 |
-| Nearest-neighbour accuracy | 100% | 100% |
-| 5-mer logistic regression | 88.17% | 100% |
+| Records read | 13,092 | 69,656 |
+| Labelled records examined | 12,387 | 62,410 |
+| Complete, clean E genes | 6,289 | 52,137 |
+| Exact copies removed | 3,580 | 22,670 |
+| Distinct sequences after exact deduplication | 2,709 | 29,467 |
+| 99%-identity groups | 407 | 1,763 |
+| Largest group as share of distinct sequences | 51.4% | 9.7% |
+| Sequences removed by 20-per-group cap | 1,588 | 20,615 |
+| Final modelling sequences | 1,121 | 8,852 |
+| Train / validation / test | 783 / 169 / 169 | 6,152 / 1,351 / 1,349 |
+| Test sequences at least 99% identical to nearest training sequence | 95 (56%) | 779 (58%) |
 
-The India test set contains 41 DENV-1, 67 DENV-2, 41 DENV-3 and 20 DENV-4 sequences in the classifier report. The world test set contains 422, 460, 297 and 170 sequences for DENV-1 through DENV-4.
+The complete, clean E-gene count is the result of sequence extraction and quality control. The final modelling count is smaller because exact copies are collapsed, near-identical sequences are grouped, and a maximum of 20 distinct sequences is retained per group.
 
-The world k-mer baseline also reaches 100% on its held-out test. These results must not be attributed uniquely to the Transformer.
+The final India test set contains 41, 67, 41 and 20 sequences for DENV-1 to DENV-4, respectively. The non-India test set contains 422, 460, 297 and 170 sequences. No exact sequence is shared between the train, validation and test partitions. Two non-India test sequences differ from a training sequence only at ambiguous bases.
 
-### 6.2 Temporal hold-out
+### 2.3 Redundancy control and group assignment
 
-The India temporal experiment uses a cutoff year of 2021, with 674 training and 341 later test sequences, and reports 100% accuracy. The world experiment uses a cutoff year of 2022, with 6,628 training and 1,432 later test sequences, and reports 100% accuracy. Temporal separation is useful, but the collections remain shaped by changing surveillance and submission practices.
+Exact copies were collapsed before clustering. Distinct sequences were clustered separately by serotype using a centre-based greedy procedure at 99% identity. Single-linkage clustering at the same threshold was rejected because chaining would merge very large components: it joined 82.5% of Indian DENV-2 and 78.2% of Indian DENV-3 into a single component.
 
-### 6.3 Cross-dataset transfer
+To limit domination by a single outbreak or submission cluster, at most 20 distinct sequences were retained per group. Groups, not individual sequence rows, were assigned to training, validation and test sets in a 70/15/15 allocation stratified by serotype. A second temporal evaluation trained on records up to 2021 for India and up to 2022 for the non-India collection, then evaluated later records.
 
-| Training collection | Evaluation collection | Sequences | Errors | Accuracy |
+This design reduces near-duplicate leakage. It does not guarantee complete independence by phylogeny, country, laboratory, year or surveillance programme.
+
+### 2.4 Sampling representativeness
+
+The sequence collections are not representative samples of infections or transmission. In India, 2017 contributed 18.3% of records; only 40.2% of records carried a state label; Delhi accounted for 44.8% of state-labelled records; and one institute contributed 18.4% of records. In the non-India collection, Thailand contributed 11.1% of records and 2019 was the most represented year (7.4%). The 29,467 distinct non-India sequences came from 135 countries.
+
+These imbalances are important when interpreting geographic transfer, state-level comparisons and forecasting. The number of sequences from a location is a measure of available sequence submissions, not the incidence of dengue infection in that location.
+
+## 3. Model architecture and training
+
+### 3.1 VQ-VAE sequence representation
+
+Each complete E gene was encoded as a sequence of 371 discrete codes by a vector-quantised autoencoder. The codebook contains 48 entries of dimension 64, and the VQ-VAE has 247,302 parameters. The encoder and quantiser were trained using the training split only.
+
+The discrete representation reduces the sequence length while retaining local sequence information for the downstream classifier. The representation model is a learned compression stage, not a biological alignment method and not a phylogenetic model.
+
+### 3.2 Transformer classifier
+
+The classifier is a Transformer encoder operating on the 371 discrete codes, with a class token used to produce the four-way serotype output. The classifier has 105,508 parameters.
+
+Training used:
+- SpecAugment-style masking;
+- random input cropping with probability 0.5 and a minimum crop length of 300 nucleotides;
+- label smoothing of 0.05;
+- AdamW with weight decay 0.01;
+- class and group weighting;
+- early stopping based on validation loss;
+- three independently seeded model runs combined as an ensemble; and
+- temperature scaling fitted on the validation set.
+
+The ensemble and temperature calibration are used by the selective prediction rule. Test data are not used to set the calibration temperature or refusal thresholds.
+
+### 3.3 Baselines
+
+Two baselines were evaluated alongside the learned representation and Transformer:
+
+1. **Nearest-neighbour identity lookup:** assigns the label of the most similar training sequence. This is a deliberately simple reference method and is especially important because viral sequence datasets contain strong local sequence similarity.
+2. **5-mer logistic regression:** represents each sequence using 5-mer counts and fits a logistic-regression classifier.
+
+A separate grouped genotype/lineage experiment also evaluates a Transformer using 4-mer tokens, logistic regression on 5-mer counts and nearest-neighbour lookup.
+
+### 3.4 Ablation and model-design comparisons
+
+Sixteen model variants were evaluated, changing augmentation and weighting components, depth, width, positional encoding and sequence representation. Comparisons included vector-quantised codes, 4-mer tokens, an order-free bag of codes and a one-dimensional convolutional network. Harder test conditions included 10% and 20% substitutions, 450-bp and 300-bp windows, and test sequences below 98% identity to training data.
+
+India ablation experiments used three seeds and non-India experiments used two. A difference was treated as clear only when it exceeded both one percentage point and twice the spread across seeds. These small seed counts limit the strength of conclusions about modest performance differences.
+
+## 4. Evaluation design
+
+The study used complementary evaluations rather than relying on one random split:
+
+- **Held-out group test:** all sequences from a 99%-identity group remain in one partition.
+- **Temporal hold-out:** training is restricted to records up to a specified year, and later records are tested.
+- **Cross-dataset transfer:** the India-trained model is applied unchanged to non-India sequences and vice versa.
+- **Pooled grouped five-fold cross-validation:** all groups are distributed across five folds; each fold is predicted by a model trained on the other four folds, with a portion of training groups held out for early stopping.
+- **Leave-one-group-out analyses:** countries, laboratories or data sources are removed together with every cluster they touch.
+- **Input stress tests:** substitutions, truncation, ambiguous bases, shuffled/random inputs and recombinant-like constructions are tested.
+- **Negative controls:** real non-dengue envelope genes are presented to the prediction and refusal systems.
+
+For perfect or near-perfect results, exact one-sided 95% upper confidence bounds on the error rate are reported. Bounds are calculated at sequence and group levels. Cluster-bootstrap intervals are also used where applicable. Sequence-level bounds can be optimistic when sequences within a cluster are correlated.
+
+## 5. Serotype assignment results
+
+### 5.1 Held-out group test
+
+The Transformer made no errors on either held-out group test:
+
+| Measure | India | Non-India |
+|---|---:|---:|
+| Test sequences | 169 | 1,349 |
+| Transformer correct | 169/169 | 1,349/1,349 |
+| AUC | 1.00 for all serotypes | 1.00 for all serotypes |
+| Upper 95% error bound per sequence | 1.76% | 0.22% |
+| Upper 95% error bound per group | 4.25% (69 groups) | 0.99% (301 groups) |
+| Nearest-neighbour lookup | 100% | 100% |
+| 5-mer logistic regression | 88.2% | 100% |
+| Transformer/lookup disagreements | 0 | 0 |
+
+The shuffled-label controls achieved 40.1% accuracy in India and 34.4% in the non-India collection. These values are near the majority-class level and provide a check against apparent performance arising solely from memorising test labels.
+
+The zero-error result should be interpreted with its confidence bounds. In particular, the India test contains only 169 sequences and 69 groups, so the observed absence of errors does not imply a zero underlying error rate.
+
+### 5.2 Temporal hold-out
+
+The temporal evaluation was also error-free:
+
+| Dataset | Cut-off year | Training sequences | Later test sequences | Correct |
+|---|---:|---:|---:|---:|
+| India | 2021 | 674 | 341 | 341/341 |
+| Non-India | 2022 | 6,628 | 1,432 | 1,432/1,432 |
+
+Temporal hold-out provides a useful check against simple random-split optimism. It remains affected by the changing composition and submission practices of public sequence databases.
+
+### 5.3 Cross-dataset transfer
+
+Each saved model was applied to the other dataset without retraining, early stopping, recalibration or threshold changes.
+
+| Evaluation | Sequences | Accuracy | Refusal-rule answers | Wrong answers |
+|---|---:|---:|---:|---:|
+| India-trained model on distinct non-India sequences | 29,467 | 100% | 29,455 (99.96%) | 0 |
+| Non-India-trained model on Indian sequences | 1,121 | 100% | 1,121 (100%) | 0 |
+
+For the India-trained model evaluated on non-India sequences, 4,647 sequences (15.8%) had 90–95% identity to their nearest India training sequence, and 12 had 80–85% identity. The refusal rule declined those 12 lower-identity inputs; their unfiltered predictions were also correct. The non-India model answered all Indian sequences.
+
+These tests show transfer within the available public sequence collections. They are not prospective evaluations on newly collected sequences, and they do not establish performance on unrepresented sylvatic strains or new genotypes.
+
+### 5.4 Pooled grouped five-fold cross-validation
+
+All sequences in each dataset were pooled and divided into five folds by 99%-identity group, stratified by serotype.
+
+| Dataset | Method | Sequences | Errors | Groups with error | Upper 95% group-error bound |
+|---|---|---:|---:|---:|---:|
+| India | VQ codes + Transformer | 1,121 | 0 | 0/407 | 0.73% |
+| India | 4-mer tokens | 1,121 | 0 | 0/407 | 0.73% |
+| India | Nearest neighbour | 1,121 | 0 | 0/407 | 0.73% |
+| Non-India | VQ codes + Transformer | 8,852 | 0 | 0/1,763 | 0.17% |
+| Non-India | 4-mer tokens | 8,852 | 1 | 1/1,763 | 0.27% |
+| Non-India | Nearest neighbour | 8,852 | 0 | 0/1,763 | 0.17% |
+
+The 4-mer evaluation removes dependence on a learned VQ encoder for the test-fold representation. Its close agreement with the VQ model indicates that the encoder's training-sequence overlap does not explain the zero-error result. Nearest-neighbour lookup remains equally strong.
+
+### 5.5 Interpretation of serotype results
+
+Within the complete E-gene scope and the evaluated collections, serotype assignment is highly separable. The Transformer performs strongly, but nearest-neighbour identity lookup performs just as well in the principal evaluations. The study therefore does not claim that the Transformer improves serotype accuracy over a simple lookup baseline.
+
+A plausible biological explanation is that different serotypes are substantially more divergent from one another than many within-serotype sequences are. In the test collections, more than half of test sequences are at least 99% identical to a training sequence. This makes a strong nearest-neighbour baseline essential.
+
+The contribution supported by these experiments is the careful evaluation framework and the investigation of selective prediction, not a demonstrated neural accuracy gain.
+
+## 6. Refusal rule and out-of-domain evaluation
+
+### 6.1 Nominal refusal rule
+
+The system returns a serotype only when all four conditions hold:
+
+1. calibrated ensemble confidence is at least 0.90;
+2. all ensemble members agree;
+3. the nearest training sequence has at least 85% identity; and
+4. at least 450 bp of the E gene are covered.
+
+Otherwise, the system declines to assign a serotype. The conditions are combined rather than treated as interchangeable signals. Confidence alone is not a reliable test of whether an input belongs to the target domain.
+
+These thresholds were selected for the evaluated datasets and stress tests. They are not universal biological or clinical cut-offs.
+
+### 6.2 Real non-dengue controls
+
+The negative-control collection contained 317 envelope-gene records from eight viruses: Zika, West Nile, Japanese encephalitis, yellow fever, tick-borne encephalitis, St. Louis encephalitis, Usutu and chikungunya E1. Controls were presented as downloaded and after placement into the E-gene frame by local alignment.
+
+The full refusal rule answered none of the 317 controls. Confidence-only and confidence-plus-ensemble-agreement rules answered substantially more controls, showing why model confidence should not be used as the only out-of-domain safeguard.
+
+| Model | Presentation | Confidence only | Confidence + agreement | Full rule |
 |---|---|---:|---:|---:|
-| India | World, non-India | 29,467 | 0 | 100% |
-| World, non-India | India | 1,121 | 0 | 100% |
+| India | As given | 186 | 61 | 0 |
+| India | E-frame aligned | 177 | 58 | 0 |
+| Non-India | As given | 294 | 30 | 0 |
+| Non-India | E-frame aligned | 302 | 9 | 0 |
 
-The India-trained model answers 99.959% of the 29,467 world sequences under its configured decision rule, with zero wrong answers in the saved report. The world-trained model answers all 1,121 India sequences, also with zero wrong answers. These are transfer tests within the available source collections, not prospective evaluations on newly collected surveillance data.
+The controls were relatively distant from dengue training sequences, with maximum identity around 0.37–0.38. They demonstrate rejection of these selected non-dengue records, not exhaustive detection of every possible out-of-domain sequence or close evolutionary relative.
 
-### 6.4 Grouped cross-validation
+### 6.3 Damaged and incomplete inputs
 
-The India five-fold grouped evaluation includes 1,121 sequences and 407 groups. The VQ classifier, 4-mer baseline and nearest-neighbour method each report zero errors. The exact 95% upper bound on group error is approximately 0.733%.
+Stress tests included:
+- random substitutions from 0% to 30%;
+- truncation to windows between 200 and 1,485 bp;
+- ambiguous-base perturbations;
+- shuffled and random sequences;
+- recombinant-like concatenations of two serotypes;
+- realistic fragments of 800 bp and 500 bp from different gene regions; and
+- a combined case containing substitutions, ambiguous bases and a 600-bp 5′ fragment.
 
-The world five-fold grouped evaluation includes 8,852 sequences and 1,763 groups. The VQ classifier and nearest-neighbour method report zero errors; the 4-mer baseline reports one error. The exact 95% upper bound on group error for zero observed errors is approximately 0.170%.
+The refusal rule is designed to reduce forced predictions as coverage and similarity decline. It is not fail-safe: the combined worst-case test produced one accepted wrong answer in the non-India analysis.
 
-### 6.5 Interpretation
+### 6.4 Mosaic screening
 
-Serotype classification is highly separable in these complete E-gene collections. However, nearest-neighbour lookup performs as well as the neural classifier in the principal held-out, transfer and grouped-CV evaluations. The signal in these datasets may therefore be adequately captured by sequence similarity. The learned model's added value remains unproven. Future comparisons should include runtime, memory, robustness to genuinely novel lineages, calibration and failure modes, not accuracy alone.
+A sequence containing material from two serotypes can pass a global identity threshold when most of the sequence comes from one serotype. To address this, the mosaic check examines overlapping windows:
 
-## 7. Abstention and out-of-domain safeguards
+- window length: 300 aligned positions;
+- step size: 100 positions;
+- minimum informative bases per valid window: 200;
+- at least two valid windows are required;
+- valid windows must not indicate more than one serotype; and
+- each valid window must meet a minimum identity floor selected on validation data.
 
-### 7.1 Nominal refusal rule
+The identity floor was selected from a predefined grid to maximise chimera detection while declining no more than 1% of real validation sequences. It was fixed before testing.
 
-The serotype pipeline does not rely on softmax confidence alone. The nominal rule requires:
+Synthetic chimeras were created by replacing 5%, 10%, 20%, 30%, 40% or 50% of a sequence with the corresponding region from another serotype, either at an end or as an inserted segment. The evaluation also included additional substitution damage and combined stress cases.
 
-- maximum calibrated ensemble confidence of at least 0.90;
-- nearest-training-sequence identity of at least 0.85;
-- at least 450 covered bases;
-- passing preprocessing checks, including serotype/reference consistency and E-gene quality control.
+The mosaic-augmented rule declined all 27,132 tested synthetic chimeras containing at least 20% foreign sequence. The nominal rule without the mosaic check answered 43–45% of those high-foreign-fraction chimeras. The mosaic check did not reduce the number of real sequences answered in the reported test. Foreign fragments of 10% or less could escape detection.
 
-An input that fails the rule receives no assignment. These are experimental thresholds, not universal clinical cut-offs.
+The result is limited to synthetic chimeras generated under the stated design. It does not establish comprehensive detection of natural recombination, short recombinant segments or all forms of contamination. The mosaic check was not rerun on the 317 real non-dengue controls.
 
-### 7.2 Negative controls
+## 7. Genotype and major-lineage assignment
 
-The notebooks test 317 real non-dengue envelope-gene controls from eight other flaviviruses and alphaviruses. The full rule answers 0/317 in both pipelines. Confidence alone would have answered 186/317 in the India analysis and 294/317 in the world analysis. This demonstrates why a high softmax score alone does not establish that an input belongs to the target domain.
+### 7.1 Designation source and sequence collection
 
-The control set is finite and selected. It does not represent every possible virus, host sequence, laboratory artefact or synthetic construct.
+Genotype and major-lineage labels were taken from the dengue lineage designation table of Hill et al. (2024), based on whole-genome phylogenies. The table contained 12,476 records and was dated 28 July 2023. Indian and non-India primary datasets were first matched to the table by accession. These matches were too few or too uniform for a useful broad evaluation, so a separate GenBank-accessible collection was constructed.
 
-### 7.3 Degradation tests
-
-Stress tests apply substitutions, ambiguous-base runs, partial windows and end clipping. The rule generally reduces coverage as inputs become more damaged or unfamiliar. In the world combined stress condition (3% substitutions, 3% ambiguous bases and a 600-bp 5-prime fragment), one wrong answer is accepted. The refusal rule is therefore not fail-safe.
-
-### 7.4 Mosaic screen
-
-The mosaic screen compares window-wise nearest-neighbour evidence across a sequence. The recorded settings use a 300-bp window, a 100-bp step and a 200-bp minimum window. The validation procedure tunes a threshold while constraining false declines on real validation sequences.
-
-In the India evaluation, 4,732 synthetic chimeras with at least 20% foreign sequence are declined by the mosaic-augmented rule. In the world evaluation, the corresponding count is 22,400. Across both evaluations, 27,132 synthetic high-foreign-fraction chimeras are declined. The screen does not reliably catch the 5% and 10% synthetic mixtures. These results support detection of substantial mosaic structure under the constructed test design, not comprehensive recombination detection.
-
-## 8. Genotype and major-lineage evaluation
-
-### 8.1 Dataset construction
-
-A public genotype/lineage designation table is used to select GenBank-accessible records. The notebook downloads 11,907 of 11,944 requested accession records, audits serotype labels, extracts complete E genes and groups sequences at 99% identity. The final collection contains 3,898 sequences, 837 groups and 96 countries.
+Of 11,944 requested GenBank-style accessions, 11,907 were retrieved, 11,899 passed the serotype audit and 11,535 contained a complete E gene. After exact-duplicate removal and 99%-identity grouping with a maximum of 20 sequences per group, the final dataset contained 3,898 sequences from 96 countries and 837 groups.
 
 | Serotype | Sequences |
 |---|---:|
@@ -242,102 +297,160 @@ A public genotype/lineage designation table is used to select GenBank-accessible
 | DENV-2 | 1,376 |
 | DENV-3 | 717 |
 | DENV-4 | 504 |
+| **Total** | **3,898** |
 
-The evaluation includes 15 genotype classes with sufficient sequence/group support (3,869 sequences) and 37 major-lineage classes (3,387 sequences). Classes below the minimum support threshold are listed and excluded from the reported accuracy calculations. The headline metrics therefore do not cover every designation in the source table.
+Fifteen genotypes (3,869 sequences in 821 groups) and 37 major lineages (3,387 sequences in 689 groups) met the minimum support criteria. Classes with fewer than 10 sequences or fewer than five independent groups were not scored. Minor lineages were not evaluated.
 
-### 8.2 Five-fold grouped cross-validation
+### 7.2 Grouped five-fold cross-validation
 
-| Task | Method | Classes | Sequences | Accuracy | Errors |
-|---|---|---:|---:|---:|---:|
-| Genotype | Nearest neighbour | 15 | 3,869 | 99.66% | 13 |
-| Genotype | 5-mer logistic regression | 15 | 3,869 | 90.44% | 370 |
-| Genotype | 4-mer Transformer | 15 | 3,869 | 56.94% | 1,666 |
-| Major lineage | Nearest neighbour | 37 | 3,387 | 99.62% | 13 |
-| Major lineage | 5-mer logistic regression | 37 | 3,387 | 53.85% | 1,563 |
-| Major lineage | 4-mer Transformer | 37 | 3,387 | 37.76% | 2,108 |
+| Task | Method | Evaluated classes | Accuracy | Errors |
+|---|---|---:|---:|---:|
+| Genotype | Nearest neighbour | 15 | 99.66% | 13 |
+| Genotype | 5-mer logistic regression | 15 | 90.44% | 370 |
+| Genotype | Transformer, 4-mer tokens | 15 | 56.9–57.4% | 1,648–1,666 |
+| Major lineage | Nearest neighbour | 37 | 99.62% | 13 |
+| Major lineage | 5-mer logistic regression | 37 | 53.85% | 1,563 |
+| Major lineage | Transformer, 4-mer tokens | 37 | 37.6–37.8% | 2,108–2,115 |
 
-Nearest-neighbour genotype errors occur between genotypes within the same serotype in the saved error analysis. For major lineage, most nearest-neighbour errors occur within the same genotype. The Transformer has many more errors. Current evidence does not support presenting the learned genotype/lineage classifier as the preferred assignment method.
+Nearest-neighbour genotype errors were all to a neighbouring genotype of the same serotype. Nine of the 13 lineage errors remained within the correct genotype. The weakest reported classes included genotype 1IV (90.7% recall; 86 sequences in 28 groups) and lineage 1I J (92.1% recall; 38 sequences in six groups).
 
-### 8.3 Leave-one-country-out evaluation
+The learned models were markedly weaker than lookup. The study does not support presenting the Transformer as a reliable genotype or lineage classifier.
 
-The notebook holds out the largest country groups while removing every 99%-identity cluster touched by the held-out country from training. Across eight listed countries (Thailand, Vietnam, China, Brazil, Singapore, India, USA and Nicaragua), 2,592 sequences are scored. Nearest-neighbour lookup makes 10 errors. The k-mer logistic-regression baseline makes substantially more errors. This is more challenging than a random split, but it still evaluates countries whose genotypes are represented in the remaining training data.
+### 7.3 Leave-one-country-out evaluation
 
-### 8.4 Selective genotype/lineage prediction
+For each held-out country, all its sequences and every 99%-identity cluster touched by those sequences were removed from training. The eight largest countries and India were evaluated. The test included 2,592 sequences.
 
-The notebook explores answering only when confidence and/or nearest-training identity exceed selected thresholds. For example, a genotype setting with minimum probability 0.70 and minimum identity 0.97 retains 8.71% of out-of-fold predictions at 99.7% accuracy (one error). A more conservative 0.99 identity setting retains 4.83% with zero observed errors. Low coverage illustrates that the current learned model cannot provide broad, reliable genotype/lineage calls.
+| Held-out country | Sequences | Clusters removed | Lookup errors | 5-mer logistic-regression errors |
+|---|---:|---:|---:|---:|
+| Thailand | 990 | 200 | 3 | 646 |
+| Vietnam | 331 | 53 | 1 | 1 |
+| China | 294 | 135 | 4 | 50 |
+| Brazil | 257 | 59 | 0 | 8 |
+| Singapore | 205 | 96 | 0 | 27 |
+| India | 197 | 83 | 2 | 46 |
+| USA | 195 | 46 | 0 | 8 |
+| Nicaragua | 123 | 16 | 0 | 0 |
+| **Total** | **2,592** |  | **10** | **786** |
 
-## 9. India epidemiological context and forecasting
+The lowest identity between a held-out sequence and the remaining training data was 0.943. No held-out genotype was absent from the remaining training data. This is a country-level generalisation test within represented classes, not evidence for reliable assignment of previously unseen genotypes.
 
-The India-only notebook aggregates yearly serotype shares and compares them with reported case-count context, population/census information, seroprevalence observations and climate indices. Climate inputs include ERA5 variables and the Multivariate ENSO Index. The analysis is ecological and based on annual aggregates; it does not estimate individual risk or establish causal climate effects.
+### 7.4 Interpretation
 
-The saved forecasting evaluation contains 19 prediction pairs. Nested evaluation accuracy is 73.68%, equal to the climatological comparator (73.68%). The persistence baseline is 68.42%, and a naive flat comparison is 78.95%. The saved report explicitly records that the model does not beat the baseline. This component should be described as exploratory context analysis, not a validated forecasting system or demonstrated predictive improvement.
+For the available complete E genes and supported classes, nearest-neighbour lookup is a strong genotype and major-lineage baseline. The Transformer and logistic regression perform substantially worse. This suggests that the E-gene sequence similarity structure contains useful fine-grained signal, but the current learned classifiers do not exploit it effectively.
 
-## 10. Ablation and sensitivity analyses
+Genotype and lineage labels in the source table derive from whole-genome phylogenies. E-gene-only assignment is therefore an approximation to a label whose original definition may rely on broader genomic evidence. The study does not replace phylogenetic analysis or official lineage designation.
 
-The repository contains 16-variant ablation studies in both serotype pipelines, including changes to augmentation, tokenisation, model depth/width, dropout, weight decay and related training choices. The India ablation uses three seeds; the world ablation uses two seeds. The full model reaches 100% on the unmodified held-out test in both analyses, but harder mutation and fragment tests are more informative. The small seed counts mean small differences should not be overinterpreted.
+## 8. Indian sequence coverage and epidemiological context
 
-The refusal sensitivity notebooks examine 75 threshold settings. In the India analysis, 15 settings are marked safe under the notebook's validation criterion; in the world analysis, 10 are marked safe. The nominal confidence/identity/coverage setting is not considered safe against the tested junk inputs without the mosaic logic. This supports using multiple independent checks rather than choosing thresholds from classifier accuracy alone.
+The India analysis compared reported national dengue cases with the number of sequence records and compared state-level case shares with the shares of state-labelled sequences. This is a descriptive comparison, not an incidence estimator.
 
-## 11. Reproducibility and execution
+National reported cases and sequence counts both peaked in 2023, but the relationship varied by year. The five-year case/sequence correlation was 0.77, based on only five annual points. Delhi accounted for 91.3% of state-labelled sequences but 5.2% of reported cases. Uttar Pradesh, West Bengal, Karnataka, Maharashtra and Tamil Nadu together accounted for about 41% of reported cases but only 2.6% of state-labelled sequences. Approximately 60% of records lacked a state label.
 
-### 11.1 Software
+This geographic imbalance makes the Indian sequence collection unsuitable for national inference without substantially improved and more representative sampling. Case-reporting completeness also varies by state and year, and the sequence and case datasets have different observation processes.
 
-The notebooks use Python 3.10 or newer and the principal packages PyTorch, NumPy, pandas, SciPy, scikit-learn, Biopython, Matplotlib and Jupyter. The India forecasting notebook additionally uses xarray and netCDF4. CUDA is optional; the recorded training run used an NVIDIA RTX 3050 Laptop GPU.
+## 9. Forecasting dominant serotype: negative result
 
-### 11.2 Execution order
+The forecasting analysis combined yearly serotype proportions among deduplicated Indian records with ERA5 climate variables and the Multivariate ENSO Index. Model selection and scoring used nested leave-one-year-out validation across 19 year pairs from 2006–2024.
 
-**India pipeline:** run notebooks 01, 02 and 03 first. Then run the epidemiological notebook 04, followed by ablation, cross-dataset/grouped-CV, refusal sensitivity, negative controls/leave-one-group-out, mosaic evaluation, India genotype/lineage matching and the diverse GenBank genotype/lineage notebook.
+The selected model used genomic and ENSO features with logistic regression (C = 0.5). It was correct in 73.7% of years, equal to the climatological baseline of always predicting DENV-2 (73.7%) and below the naive flat baseline (78.9%). Persistence scored 68.4%.
 
-**World pipeline:** run notebooks 01, 02 and 03 first, then the remaining notebooks in their local numbering order. There is no epidemiological forecasting notebook in the world folder, so numbering after the classifier differs from the India folder.
+The model therefore did not outperform the baseline. Its 2025 projection, which placed DENV-3 slightly ahead of DENV-2, was contradicted by the observed 2025 sequence records (n = 85): DENV-2 68%, DENV-1 24%, DENV-3 8% and DENV-4 0%. DENV-4 was never the dominant serotype in the target series.
 
-The two directories must remain siblings. Cross-dataset notebooks require preprocessing outputs from both. Some notebooks download NCBI records and require Bio.Entrez.email to be set to the user's own contact address.
+This is a negative result. The projections are not recommended for use. The limited number of annual evaluation pairs and the non-representative nature of public sequence submissions further restrict forecasting claims.
 
-### 11.3 Reproduction checklist
+## 10. Calibration and interpretability checks
 
-- Record retrieval dates and accession lists for external datasets.
-- Obtain GISAID data through authorised access; do not redistribute restricted inputs or derived files.
-- Keep the four RefSeq versions fixed or document any updates.
-- Preserve notebook settings and random seeds.
-- Run preprocessing before encoding or training.
-- Verify that group identifiers do not cross split boundaries.
-- Fit thresholds on validation data, not the final test set.
-- Retain negative-control, damage and abstention outputs, including failures.
-- Record Python/package versions, GPU model, runtime and deviations from notebook defaults.
+Temperature scaling produced temperatures below one (0.24 for India and 0.25 for the non-India model), sharpening the output distributions. Because the principal held-out results had 100% accuracy, calibration error was zero by construction in those evaluations; these data therefore cannot establish that the confidence estimates are well calibrated on difficult or out-of-domain examples.
 
-The repository currently has no pinned environment file or standalone Python package. The notebooks are the implementation source. A publication-quality release should add a tested requirements file or lockfile, an environment manifest, explicit data-version/accession manifests and a clean end-to-end execution log.
+Attention maps concentrated on a small number of positions. Attention weights are not, by themselves, an explanation of a model's decision and are treated only as a sanity check.
+
+The VQ-VAE generator was explored by producing sequences through latent-code mixing. Generated sequences were assigned a serotype in 92% of India cases and 88% of non-India cases. They were somewhat less similar to real sequences than real test sequences were, and only 63% of India and 73% of non-India generated candidates were free of stop codons. This generator is exploratory and is not used as a validated biological sequence generator.
+
+## 11. Software, notebooks and reproducibility
+
+### 11.1 Analysis workflow
+
+The study was implemented in Python notebooks with relative paths. The India and non-India folders contain corresponding processing and modelling workflows, with dataset-specific inputs and settings. The manuscript records the following notebook stages:
+
+1. data preparation;
+2. model training;
+3. evaluation;
+4. forecasting and case context;
+5. ablation;
+6. cross-dataset testing and grouped cross-validation;
+7. refusal-rule sensitivity and realistic damage;
+8. non-dengue controls and leave-one-group-out testing;
+9. mosaic screening;
+10. genotype and lineage analysis in the India and non-India datasets; and
+11. genotype and lineage evaluation on a diverse GenBank set.
+
+The India and non-India pipelines use matching core code. The India folder additionally contains the epidemiological context and forecasting analysis.
+
+### 11.2 Reproduction requirements
+
+A faithful reproduction requires more than cloning the repository:
+
+- Obtain GenBank records and permitted GISAID data through the appropriate access routes.
+- Use the same accession lists and record retrieval dates where available.
+- Do not redistribute GISAID sequences or derived data contrary to the applicable terms.
+- Preserve the RefSeq accession versions used for E-gene extraction.
+- Retain the 99%-identity grouping and group-level split logic.
+- Fit model calibration and refusal thresholds on validation data only.
+- Keep all test and cross-dataset evaluations untouched during threshold selection.
+- Record software versions, random seeds, hardware and any deviations from notebook defaults.
+- Preserve failed and abstained predictions, not only successful assignments.
+
+The repository is notebook-centred. A fully reproducible archival release should include a tested dependency lockfile, environment manifest, permitted accession manifests, explicit data provenance and end-to-end execution logs. Restricted source data and trained weights are not redistributed.
+
+### 11.3 Statistical reporting
+
+Exact one-sided 95% upper bounds are reported for zero-error evaluations. Group-level bounds are especially important because sequences within a cluster are correlated. A zero observed error count does not prove a zero population error rate. The manuscript also reports cluster-bootstrap intervals for selected comparisons.
 
 ## 12. Limitations and threats to validity
 
-1. **Public sequence sampling:** country, year, serotype and laboratory representation are uneven. Sequence counts are not infection incidence.
-2. **Relatedness:** 99%-identity grouping reduces near-duplicate leakage but cannot remove every phylogenetic or institutional dependency.
-3. **Complete-gene scope:** the primary task requires complete E-gene inputs under strict extraction rules. Short diagnostic amplicons are not established use cases.
-4. **Baseline parity:** nearest-neighbour lookup matches the neural serotype classifier and is much stronger than the Transformer for genotype/lineage. Neural superiority is unsupported.
-5. **No clinical validation:** there is no prospective clinical cohort, blinded laboratory validation or comparison against a clinical reference workflow.
-6. **Finite negative controls:** 317 non-dengue envelope genes are not an exhaustive out-of-domain test.
-7. **Synthetic mosaics and damage:** constructed chimeras and artificial perturbations do not fully represent natural recombination, sequencing errors or laboratory contamination.
-8. **Non-zero failure:** the world combined-damage test contains one accepted wrong answer.
-9. **Lineage class exclusions:** under-supported classes are excluded from reported metrics. The 15-genotype and 37-lineage results do not cover every known designation.
-10. **Forecasting sample size:** 19 evaluation pairs are too few for strong claims; the selected model does not beat the climatological baseline.
-11. **Missing reproducibility assets:** source GISAID data and trained weights are not in the repository; package versions are not pinned.
-12. **No DOI or manuscript:** the archive DOI remains unassigned and the project is not thereby a peer-reviewed publication.
+1. **Complete E-gene scope.** The main serotype analysis requires complete E genes. It does not establish performance on short amplicons, partial sequences or other genomic regions.
+2. **Public-data sampling bias.** The collections are skewed by year, country, laboratory and data source. India is especially concentrated by state and institution.
+3. **Residual dependence.** Grouping at 99% identity reduces near-duplicate leakage but cannot remove all phylogenetic, temporal, laboratory or epidemiological dependence.
+4. **Nearest-neighbour parity.** The Transformer does not outperform nearest-neighbour lookup for the principal serotype results. The study does not claim neural superiority.
+5. **Genotype/lineage scope.** Only classes meeting minimum sequence and group support were scored. Minor lineages were not tested, and the designation table is based on whole-genome phylogenies.
+6. **Learned fine-grained models.** The Transformer and logistic regression perform substantially worse than lookup for genotype and major lineage. They should not be used as preferred assignment methods on the evidence presented.
+7. **Finite external transfer.** Cross-dataset tests use public submitter-labelled records. The non-India collection is correlated, and the transfer tests do not establish prospective performance on new surveillance data or unrepresented sylvatic strains.
+8. **Label provenance.** Labels are derived from source records. Conflicts and obvious misfiles were audited, but a consistent incorrect source label could remain.
+9. **Finite non-dengue controls.** The 317 negative controls cover eight selected viruses and are not an exhaustive out-of-domain benchmark. Their maximum identity to dengue training sequences was only about 0.38.
+10. **Synthetic stress tests.** Artificial substitutions, truncations, shuffled sequences and synthetic chimeras do not reproduce all real sequencing errors, contamination or natural recombination.
+11. **Mosaic detection limits.** Foreign segments of 10% or less can escape the window-wise mosaic check. The mosaic test was performed on synthetic chimeras and not on the non-dengue controls.
+12. **Non-zero failure.** One wrong answer occurred in a combined worst-case damage test. The refusal system is not fail-safe.
+13. **Threshold dependence.** Confidence, identity and coverage thresholds were selected for these datasets and must be re-derived for any new application.
+14. **Calibration.** Perfect accuracy on the principal tests prevents a meaningful calibration assessment from those test sets.
+15. **Forecasting.** The 19-pair evaluation is small and did not beat the climatological baseline. The forecast is not recommended.
+16. **Data access and reproducibility.** GISAID data cannot be redistributed; exact reconstruction requires authorised access. The repository does not provide a complete pinned environment or trained weights.
+17. **No clinical validation.** No prospective clinical cohort, blinded diagnostic comparison or clinical utility evaluation was performed.
 
-## 13. Conclusions and recommended next steps
+## 13. Conclusions
 
-The strongest supported result is that complete E-gene sequences in the evaluated public collections are highly separable by serotype, with no observed errors in the held-out, transfer and grouped-CV evaluations. Nearest-neighbour lookup reaches the same result, so the practical contribution should be framed around preprocessing, leakage-aware validation, domain checks and abstention rather than a novel neural architecture.
+For complete E genes in the evaluated public collections, DENV serotype assignment is highly separable under group-aware, temporal and cross-dataset evaluation. The Transformer made no observed errors in the principal evaluations, but nearest-neighbour identity lookup achieved the same results. A simple sequence-similarity baseline should therefore be reported in future DENV serotype-classification studies.
 
-The most important negative result is that the current learned models do not solve genotype and lineage assignment: nearest-neighbour lookup is markedly stronger, and the Transformer has poor accuracy across the evaluable classes. The forecasting notebook likewise does not demonstrate improvement over its climatological comparator.
+The practical value demonstrated by the learned system is its integration with explicit refusal conditions, rather than a proven accuracy advantage. The combined confidence, ensemble, identity and coverage rule rejected all 317 selected real non-dengue controls. A window-wise mosaic check rejected the tested synthetic chimeras containing at least 20% foreign sequence, while its limits on shorter foreign segments and combined damage cases remain important.
 
-Recommended work before a manuscript or formal release:
+For genotype and major-lineage assignment, nearest-neighbour lookup was substantially stronger than the learned models in the evaluated dataset. The current Transformer should not be presented as a reliable fine-grained typing method. The India sequence collection is also too geographically and institutionally concentrated to support national inference or useful dominant-serotype forecasting.
 
-1. Benchmark a reference-alignment/nearest-neighbour pipeline as the primary serotype method and quantify runtime, memory and failure modes against the Transformer.
-2. Obtain a prospective or later-dated external dataset with accession-level provenance and independent laboratory representation.
-3. Expand out-of-domain testing to more flaviviruses, alphaviruses, host sequences and realistic sequencing artefacts.
-4. Validate abstention thresholds on a separate untouched validation collection and report coverage-risk curves with group-aware confidence intervals.
-5. Treat genotype and lineage as a separate phylogenetic inference problem; compare against curated phylogenetic tools and nomenclature rather than attempting to rescue the current Transformer through threshold tuning alone.
-6. Revisit forecasting only with longer time series, explicit uncertainty and stronger baselines.
-7. Pin dependencies, publish permitted data manifests and archive a reproducible release with a Zenodo DOI.
+The most defensible contribution is therefore a leakage-aware evaluation of complete E-gene typing, an explicit comparison with simple sequence-similarity methods, and an experimentally assessed abstention framework with clearly documented failure modes. Further work should prioritise prospective external validation, broader out-of-domain data, robust provenance, improved reproducibility and phylogenetically grounded genotype/lineage methods.
 
-## 14. Figure inventory
+## 14. Recommended next steps
+
+1. Establish nearest-neighbour identity lookup as a mandatory reference baseline and compare its runtime, memory use and failure modes with the Transformer.
+2. Evaluate on a later, independently collected dataset with accession-level provenance and representation from additional laboratories and regions.
+3. Expand out-of-domain controls to closer flavivirus relatives, host sequences, laboratory contaminants and realistic sequencing artefacts.
+4. Report coverage-risk curves and group-aware uncertainty intervals for the refusal system.
+5. Test the mosaic screen on additional independently sourced sequences and natural recombination candidates; explicitly quantify its sensitivity to short foreign segments.
+6. Treat genotype and lineage as a phylogenetic inference problem and compare with curated phylogenetic workflows and current nomenclature.
+7. Revisit forecasting only with longer time series, improved geographic sampling, uncertainty estimates and stronger baselines.
+8. Pin software dependencies, publish permitted accession manifests and preserve a complete end-to-end execution record.
+9. Archive a reproducible release and obtain a DOI only after confirming that the released materials comply with all data-access restrictions.
+
+## 15. Figure inventory
+
+
 
 All 46 PNG figures committed to the repository are referenced below. India and world folders contain parallel figures for serotype, representation, robustness and lineage experiments. The India folder additionally contains epidemiological context figures.
 
