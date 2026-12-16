@@ -4,6 +4,7 @@
 
 **Project:** DENV E-Gene Typing  
 **Author:** Om Pranab Mohanty  
+**ORCID:** [0009-0002-1773-971X](https://orcid.org/0009-0002-1773-971X)  
 **Affiliation:** B.S. (Hons. with Research) in Mathematical Sciences and Computing, DMACS, Sri Sathya Sai Institute of Higher Learning, Sri Sathya Sai District, Andhra Pradesh, India  
 **Repository:** [04pranab/denv-egene-typing](https://github.com/04pranab/denv-egene-typing)  
 **Report basis:** Research manuscript dated 16 December 2026 and the repository's associated notebooks and result artefacts  
