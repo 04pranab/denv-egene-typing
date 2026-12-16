@@ -1,5 +1,7 @@
 # India pipeline
 
+[![Dataset](https://img.shields.io/badge/dataset-India-138A72)](README.md) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Pipeline](https://img.shields.io/badge/pipeline-DENV%20E--gene-blue)](../TECHNICAL_REPORT.md)
+
 This directory contains the India-specific complete E-gene serotyping workflow, robustness experiments, India epidemiological context analysis and shared GenBank genotype/lineage evaluation. Run notebooks from this directory.
 
 ## Scope and workflow
@@ -56,6 +58,20 @@ GISAID input files and derived sequence arrays are intentionally excluded from v
 | Synthetic chimeras with at least 20% foreign sequence declined by mosaic rule | 4,732 |
 
 Nearest-neighbour lookup also reaches 100% on the reported serotype tests. The evidence does not demonstrate a deep-learning advantage over sequence-identity lookup. The saved forecasting evaluation contains 19 prediction pairs and does not beat the climatological baseline.
+
+## Representative figures
+
+These figures provide a visual entry point to the India workflow. The [technical report](../TECHNICAL_REPORT.md) contains the full set of India and world figures.
+
+![India held-out serotype evaluation](results/confusion_and_roc_test.png)
+
+![India grouped cross-validation](results/grouped_cv.png)
+
+![India abstention and mosaic screening](results/mosaic_check.png)
+
+![India model calibration](results/calibration_reliability.png)
+
+![India genotype and lineage evaluation](results/lineage_genotype_confusion.png)
 
 ## Runtime and dependencies
 
