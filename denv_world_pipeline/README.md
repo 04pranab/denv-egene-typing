@@ -1,5 +1,7 @@
 # World pipeline
 
+[![Dataset](https://img.shields.io/badge/dataset-Non--India%20global-2364AA)](README.md) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Pipeline](https://img.shields.io/badge/pipeline-DENV%20E--gene-blue)](../TECHNICAL_REPORT.md)
+
 This directory contains the non-India complete E-gene serotyping workflow and associated cross-dataset, robustness, negative-control, mosaic and genotype/lineage analyses. Run notebooks from this directory.
 
 ## Scope and workflow
@@ -54,6 +56,20 @@ Records from India are removed automatically during preprocessing. GISAID input 
 | Synthetic chimeras with at least 20% foreign sequence declined by mosaic rule | 22,400 |
 
 Nearest-neighbour lookup matches the reported serotype performance. The world combined-damage experiment includes one accepted wrong answer, so the refusal mechanism is not fail-safe.
+
+## Representative figures
+
+These figures provide a visual entry point to the non-India workflow. The [technical report](../TECHNICAL_REPORT.md) contains the full set of India and world figures.
+
+![World held-out serotype evaluation](results/confusion_and_roc_test.png)
+
+![World grouped cross-validation](results/grouped_cv.png)
+
+![World abstention and mosaic screening](results/mosaic_check.png)
+
+![World model calibration](results/calibration_reliability.png)
+
+![World genotype and lineage evaluation](results/lineage_genotype_confusion.png)
 
 ## Runtime and dependencies
 
