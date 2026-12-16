@@ -1,84 +1,151 @@
-# denv-egene-typing
+# DENV E-gene typing and sequence quality control
 
-Dengue virus (DENV) **serotype, genotype and lineage assignment from the complete envelope (E) gene**, evaluated with group-level data splits, plus explicit rules for **declining input the system cannot assign reliably**.
+**Serotype assignment, genotype/lineage exploration and abstention-aware evaluation for complete dengue-virus envelope genes.**
 
-Two pipelines with identical code are provided: one on sequences from **India** and one on sequences from **all other countries**.
+[India pipeline](denv_india_pipeline/README.md) · [World pipeline](denv_world_pipeline/README.md) · [Full technical report](TECHNICAL_REPORT.md)
 
-DOI of the archived release: *to be added after the Zenodo deposit*
+This repository evaluates sequence-based dengue virus (DENV) typing from the complete envelope (E) gene. It contains two geographically separated serotype pipelines: an India collection combining GenBank and GISAID records, and a non-India collection built from GISAID EpiArbo records. The project combines reference-guided sequence extraction, duplicate and near-duplicate control, a VQ-VAE representation, a Transformer ensemble, nearest-neighbour and k-mer baselines, group-aware validation, and explicit rules for declining uncertain or out-of-domain inputs.
 
-## What this repository contains
+> **Research prototype, not a clinical diagnostic.** Results apply to the datasets and input scope documented here. They do not establish clinical utility, prospective surveillance performance or safety for patient-level decisions.
 
-| Part | What it does |
+## At a glance
+
+| Component | Implementation |
 |---|---|
-| Complete E-gene extraction | Cuts the exact RefSeq-length E gene (1,485 bp for DENV-1, 2 and 4; 1,479 bp for DENV-3), checks every serotype label against the sequence, and rejects incomplete, frame-shifted or ambiguous sequences |
-| Group-level splitting | Groups sequences at 99% nucleotide identity (centre-based), keeps at most 20 distinct sequences per group, and puts whole groups into training, validation or test. The notebooks assert that no group is split |
-| Models | Transformer ensemble on vector-quantised codes or 4-mer tokens, compared with nearest-neighbour lookup and 5-mer logistic regression |
-| Evaluation | Held-out groups, temporal hold-out, transfer between the Indian and the world dataset, pooled grouped cross-validation, leave-one-group-out, stress tests, a 16-variant ablation, exact (Clopper-Pearson) error bounds |
-| Refusal rule | Answer only if calibrated confidence, ensemble agreement, similarity to the training set and sequence coverage all pass. A window-wise **mosaic check** declines inputs whose parts resemble different serotypes |
-| Genotype and lineage | Assignment of genotype and major lineage with published designations, evaluated by grouped cross-validation and leave-one-country-out on a diverse GenBank set |
+| Target | DENV-1, DENV-2, DENV-3 and DENV-4 |
+| Sequence region | Complete E gene: 1,485 bp for DENV-1/2/4; 1,479 bp for DENV-3 |
+| Geographic design | Separate India and non-India collections, plus reciprocal transfer tests |
+| Representation | 1D convolutional VQ-VAE; 48-code, 64-dimensional codebook; 1,485 bases compressed to 371 codes |
+| Serotype model | Three-seed Transformer ensemble; 2 layers, 4 attention heads, 64-dimensional model, 105,508 parameters/member |
+| Baselines | Nearest-neighbour sequence identity and 5-mer logistic regression |
+| Abstention | Calibrated confidence, nearest-training identity and coverage gates, plus a sliding-window mosaic screen |
+| Fine-grained task | Genotype and major-lineage evaluation on 3,898 GenBank sequences from 96 countries |
 
-## Results at a glance
+## Main results
 
-All numbers come from the notebooks in this repository (`results/` in each pipeline folder).
+- Held-out group test: India 169/169 correct; world 1,349/1,349 correct.
+- Cross-dataset transfer: India-trained model, 29,467/29,467 non-India sequences correct; world-trained model, 1,121/1,121 Indian sequences correct.
+- Five-fold grouped cross-validation: zero VQ-classifier errors across 407 India groups and 1,763 world groups.
+- Negative controls: the full refusal rule answers 0/317 non-dengue envelope controls.
+- Synthetic mosaic tests: the mosaic-augmented rule declines 4,732 India and 22,400 world chimeras with at least 20% foreign sequence.
+- Genotype/lineage: nearest-neighbour lookup reaches 99.66% genotype accuracy and 99.62% major-lineage accuracy; the learned Transformer is substantially weaker.
+- Epidemiological forecasting: the India analysis does not outperform its climatological comparator.
 
-* **Serotype.** No error on held-out groups (India 169/169, world 1,349/1,349), in temporal hold-out, in transfer between the two datasets (India model on 29,467 distinct world sequences; world model on 1,121 Indian sequences), or in grouped cross-validation over 407 Indian and 1,763 world groups. Nearest-neighbour lookup scores the same.
-* **Genotype and lineage** (3,898 GenBank sequences, 837 groups, 96 countries). Lookup reaches 99.66% for 15 genotypes and 99.62% for 37 major lineages in grouped cross-validation, and makes 10 errors in 2,592 sequences held out by country. The Transformer reaches about 57% and 38%, and 5-mer logistic regression 90% and 54%.
-* **Refusal rule.** Confidence alone answers 70 to 80% of random sequences. The full rule answers none of them, and none of 317 real non-dengue envelope genes.
-* **Mosaic check.** None of 27,132 synthetic chimeras with at least 20% sequence from a second serotype is answered (the nominal rule answers 43 to 45% of them), without lowering the share of real sequences answered.
+**Important interpretation:** nearest-neighbour lookup matches the neural model on the main serotype evaluations. The current evidence does not establish a deep-learning advantage for serotyping. For genotype and lineage, nearest-neighbour lookup clearly outperforms the learned models.
 
-### Limits
+## Dataset accounting
 
-* Complete E genes only. Short amplicons and other genes are out of scope.
-* The mosaic check does not detect foreign pieces of 10% or less, and the chimeras are synthetic.
-* One wrong answer occurred in a combined worst-case damage test (world folder).
-* For genotype and lineage, classes with fewer than 10 sequences or 5 independent groups are not scored. The learned models were clearly worse than lookup at that number of classes.
-* The Indian public record is small and concentrated in a few years and laboratories.
+| Collection | Labelled records | Complete E genes | Distinct before cap | Final sequences | Groups | Test |
+|---|---:|---:|---:|---:|---:|---:|
+| India | 12,387 | 1,121 | 1,121 | 1,121 | 407 | 169 |
+| World, India excluded | 62,410 | 52,137 | 29,467 | 8,852 | 1,763 | 1,349 |
 
-## Repository layout
+The world preprocessing report records 69,656 downloaded records, including 7,211 India records excluded from the non-India collection. The final modelling sets use a 99%-identity grouping procedure, a maximum of 20 retained distinct sequences per group and group-level 70/15/15 train/validation/test splits.
 
-```
-denv_india_pipeline/   notebooks 01 to 11, India data, forecasting and case-count context
-denv_world_pipeline/   notebooks 01 to 10, data from all other countries
-```
+## Selected figures
 
-Each folder has its own `README.md` with the notebook list, the data it expects and the files it writes. The two folders must stay side by side with these names, because the cross-dataset notebooks read from both.
+### India pipeline
 
-## Data
+![India serotype classifier evaluation](denv_india_pipeline/results/confusion_and_roc_test.png)
 
-The repository holds code, notebooks, executed results, small summary tables and the four public RefSeq reference records. It does **not** hold:
+![India grouped cross-validation](denv_india_pipeline/results/grouped_cv.png)
 
-| Not included | Why | How to obtain |
-|---|---|---|
-| GISAID sequences (`data/raw/gisaid_india/`, `data/raw/gisaid_world/`) and every file derived from them (`data/processed/*.npy`) | GISAID terms do not allow redistribution | Download from GISAID EpiArbo with your own access; accession lists are in the archived release |
-| GenBank India records and metadata | Re-downloadable | NCBI Virus, dengue, host human, location India; see the India README |
-| Genotype and lineage designation table | Third-party table | Downloaded automatically by the notebooks from the public repository of Hill et al. (PLoS Biol 2024); a copy can be placed in `data/raw/lineages/` |
-| GenBank records for the genotype and lineage set (`data/raw/lineage_genbank/`) | Re-downloadable | Notebook 11 downloads them by accession, resumable |
-| Non-dengue control sequences (`data/raw/controls/`) | Re-downloadable | Notebook 08 (India) and 07 (world) downloads them from NCBI |
-| ERA5 and MEI climate files | Large third-party data | Copernicus Climate Data Store and NOAA PSL (India notebook 04 only) |
-| Trained weights (`models/*.pt`) | Trained on GISAID-derived data | Retrained by notebooks 02 and 03; weights are available with the archived release |
+![India identity gap](denv_india_pipeline/results/identity_gap.png)
+
+![India mosaic quality-control experiment](denv_india_pipeline/results/mosaic_check.png)
+
+![India realistic degradation experiment](denv_india_pipeline/results/realistic_degradation.png)
+
+![India ablation hard tests](denv_india_pipeline/results/ablation/ablation_hard_tests.png)
+
+### World pipeline
+
+![World serotype classifier evaluation](denv_world_pipeline/results/confusion_and_roc_test.png)
+
+![World grouped cross-validation](denv_world_pipeline/results/grouped_cv.png)
+
+![World mosaic quality-control experiment](denv_world_pipeline/results/mosaic_check.png)
+
+![World realistic degradation experiment](denv_world_pipeline/results/realistic_degradation.png)
+
+### Representation and fine-grained assignment
+
+![VQ-VAE codebook PCA and usage](denv_india_pipeline/results/pca_and_codebook_usage.png)
+
+![Classifier embedding projection](denv_india_pipeline/results/tsne_classifier_embeddings.png)
+
+![Attention attribution](denv_india_pipeline/results/attention_attribution.png)
+
+![Genotype and lineage confusion](denv_india_pipeline/results/lineage_genotype_confusion.png)
+
+The technical report includes an inventory of all 46 committed PNG figures, including the world-pipeline counterparts and India-only epidemiological figures.
+
+## Repository structure
+
+~~~text
+.
+├── README.md
+├── TECHNICAL_REPORT.md
+├── LICENSE
+├── denv_india_pipeline/
+│   ├── README.md
+│   ├── 01_preprocessing.ipynb ... 11_genotype_and_lineage_diverse_genbank.ipynb
+│   ├── data/
+│   └── results/
+└── denv_world_pipeline/
+    ├── README.md
+    ├── 01_preprocessing.ipynb ... 10_genotype_and_lineage_diverse_genbank.ipynb
+    ├── data/
+    └── results/
+~~~
+
+The notebooks are the executable implementation; the repository currently has no standalone Python source modules. Keep the two pipeline directories as siblings because cross-dataset notebooks read from both.
 
 ## Quick start
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install torch numpy pandas scipy scikit-learn biopython matplotlib xarray netCDF4 jupyter
-```
+Python 3.10 or newer is required. Principal packages are PyTorch, NumPy, pandas, SciPy, scikit-learn, Biopython, Matplotlib and Jupyter. The India forecasting notebook additionally uses xarray and netCDF4. CUDA is optional.
 
-1. Put your data in the places listed in each pipeline's README.
-2. In both folders run notebooks 01, 02 and 03 in order, from inside the folder.
-3. Run the remaining notebooks in the order given in each pipeline's README.
-4. Where a notebook downloads from NCBI, set `Entrez.email` to your own address first.
+~~~bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install torch numpy pandas scipy scikit-learn biopython matplotlib jupyter xarray netCDF4
+jupyter lab
+~~~
 
-Python 3.10 or newer. A GPU is used when present; an RTX 3050 with 4 GB is enough. Seeds are fixed in every notebook.
+1. Read the relevant pipeline README.
+2. Obtain GISAID EpiArbo files through your own authorised account and follow the applicable terms.
+3. Place input files in the exact folders described by that pipeline README.
+4. Open Jupyter from the selected pipeline directory.
+5. Run preprocessing, VQ-VAE encoding and classifier training first, in that order.
+6. For NCBI downloads, set Bio.Entrez.email to your own contact address in the relevant notebook.
+7. Keep both pipeline folders side by side for transfer experiments.
 
-## How to cite
+The saved outputs represent a recorded run. Reproduction requires the corresponding source datasets and software environment. GISAID sequences, their derived sequence arrays and trained model weights are intentionally not redistributed.
 
-Please cite the archived release (DOI above) and the accompanying manuscript once it is available.
+## Data access and responsible use
 
-## Licence
+- GISAID EpiArbo: access requires an authorised account and compliance with current data-use and acknowledgement terms. GISAID sequences and derived files are excluded from this repository.
+- NCBI GenBank and RefSeq: public accession-based records are used for reference sequences and the genotype/lineage evaluation. Follow NCBI usage guidance and identify your Entrez requests.
+- Climate context: the India forecasting notebook uses ERA5 and the Multivariate ENSO Index alongside public case-count, census and seroprevalence tables.
 
-Code: to be added (MIT is recommended). Data remain under the terms of their original providers.
+## Limitations
+
+- Complete E genes only; short amplicons and other genomic regions are not established use cases.
+- Zero observed errors do not imply zero true-world error.
+- The nearest-neighbour baseline matches the neural model on serotype assignment; a neural advantage is unproven.
+- Mosaic tests use synthetic chimeras. Small foreign segments and natural recombination are not comprehensively detected.
+- The world combined-damage experiment contains one accepted wrong answer.
+- Genotype/lineage learned models underperform nearest-neighbour lookup.
+- Epidemiological forecasting does not beat its climatological comparator.
+- This is not a validated diagnostic, clinical decision-support system or substitute for phylogenetic analysis and expert review.
+
+## Technical report and citation
+
+See [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) for methodology, architecture, data accounting, quantitative results, validation design, limitations and all figure references.
+
+A DOI has not yet been assigned. After a Zenodo archive is created, add its DOI here and cite the manuscript separately if one is prepared. Do not describe this repository as a peer-reviewed publication.
 
 ## Acknowledgements
 
-We gratefully acknowledge all data contributors, i.e., the Authors and their Originating laboratories responsible for obtaining the specimens, and their Submitting laboratories for generating the genetic sequence and metadata and sharing via the GISAID Initiative, on which this work is based. We also thank the submitters of the GenBank records used here, and the authors of the dengue lineage nomenclature whose designation table supplies the genotype and lineage labels.
+We acknowledge the authors, originating laboratories and submitting laboratories who generated and shared sequence records through GISAID and GenBank, and the maintainers of the public reference and nomenclature resources used in this work. Data contributors retain the rights and attribution conditions defined by their respective providers.
