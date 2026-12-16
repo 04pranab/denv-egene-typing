@@ -4,7 +4,8 @@
 
 This directory contains the India-specific complete E-gene serotyping workflow, robustness experiments, India epidemiological context analysis and shared GenBank genotype/lineage evaluation. Run notebooks from this directory.
 
-**Project author:** [Om Pranab Mohanty](https://orcid.org/0009-0002-1773-971X)  \n**Archived release:** [Zenodo DOI: 10.5281/zenodo.25268542](https://doi.org/10.5281/zenodo.25268542)
+**Project author:** [Om Pranab Mohanty](https://orcid.org/0009-0002-1773-971X)  
+**Archived release:** [Zenodo DOI: 10.5281/zenodo.25268542](https://doi.org/10.5281/zenodo.25268542)
 
 ## Scope and workflow
 
