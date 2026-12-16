@@ -1,6 +1,6 @@
 # Technical Report: Dengue Serotype and Genotype Assignment from the Envelope Gene
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/04pranab/denv-egene-typing/releases) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-orange?logo=jupyter&logoColor=white)](https://jupyter.org/) [![Research](https://img.shields.io/badge/status-research%20prototype-informational)](README.md)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/04pranab/denv-egene-typing/releases) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-orange?logo=jupyter&logoColor=white)](https://jupyter.org/) [![Research](https://img.shields.io/badge/status-research%20prototype-informational)](README.md) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25268084.svg)](https://doi.org/10.5281/zenodo.25268084)
 
 **Project:** DENV E-Gene Typing  
 **Author:** Om Pranab Mohanty  
@@ -8,7 +8,7 @@
 **Repository:** [04pranab/denv-egene-typing](https://github.com/04pranab/denv-egene-typing)  
 **Report basis:** Research manuscript dated 16 December 2026 and the repository's associated notebooks and result artefacts  
 **Release target:** v1.0.0  
-**DOI:** Not assigned  
+**DOI:** [10.5281/zenodo.25268084](https://doi.org/10.5281/zenodo.25268084)  
 **Research status:** Computational research prototype; not a clinical diagnostic tool
 
 ---
@@ -446,7 +446,7 @@ The most defensible contribution is therefore a leakage-aware evaluation of comp
 6. Treat genotype and lineage as a phylogenetic inference problem and compare with curated phylogenetic workflows and current nomenclature.
 7. Revisit forecasting only with longer time series, improved geographic sampling, uncertainty estimates and stronger baselines.
 8. Pin software dependencies, publish permitted accession manifests and preserve a complete end-to-end execution record.
-9. Archive a reproducible release and obtain a DOI only after confirming that the released materials comply with all data-access restrictions.
+9. Preserve the Zenodo archive as the citable snapshot; for future versions, verify data-access compliance before creating a new release and corresponding archive.
 
 ## 15. Figure inventory
 
@@ -549,6 +549,16 @@ All 46 PNG figures committed to the repository are referenced below. India and w
 ![World classifier embeddings](denv_world_pipeline/results/tsne_classifier_embeddings.png)
 
 ![World VQ-VAE codebook embeddings](denv_world_pipeline/results/tsne_vqvae_codebook.png)
+
+## Citation and archive
+
+The project and its associated research artefacts are archived on Zenodo.
+
+**Suggested citation**
+
+Mohanty, O. P. (2026). *DENV E-gene typing and sequence quality control* (Version 1.0.0). Zenodo. [https://doi.org/10.5281/zenodo.25268084](https://doi.org/10.5281/zenodo.25268084)
+
+The DOI identifies the archived record. It should not be interpreted as evidence of peer review, journal acceptance or clinical validation. GISAID sequence data and derived files remain subject to their original access and use restrictions and are not redistributed through this repository.
 
 ## References and external resources
 
