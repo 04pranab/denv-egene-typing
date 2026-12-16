@@ -7,9 +7,9 @@ authors:
   - family-names: Mohanty
     given-names: Om Pranab
     orcid: "https://orcid.org/0009-0002-1773-971X"
-    affiliation: "Sri Sathya Sai Institute of Higher Learning"
+    affiliation: "Sri Sathya Sai Institute of Higher Learning; 4th-year BS in Mathematical Sciences and Computing"
   - name: "Sai Shivam"
-    affiliation: "Sri Sathya Sai Institute of Higher Learning"
+    affiliation: "Sri Sathya Sai Institute of Higher Learning; 3rd-year BS in AI and Computational Biology"
 doi: "10.5281/zenodo.25268542"
 url: "https://github.com/04pranab/denv-egene-typing"
 repository-code: "https://github.com/04pranab/denv-egene-typing"
@@ -18,14 +18,18 @@ abstract: >-
   Research software developed by student researchers at the Sri Sathya Sai
   Institute of Higher Learning for dengue virus serotype assignment and
   genotype and lineage exploration from complete envelope (E) gene sequences.
-  The work was conducted in coordination with the Centre for Excellence in
-  Mathematical Biology at SSSIHL and with data support from the Manipal
-  Institute of Virology, Manipal Academy of Higher Education. The repository
-  includes India-specific and non-India pipelines, sequence quality control,
-  redundancy-aware evaluation, learned classifiers, nearest-neighbour and
-  k-mer baselines, abstention experiments, and a technical report. This is a
-  computational research prototype and is not a clinically validated
-  diagnostic system.
+  The collaboration was coordinated through the Centre for Excellence in
+  Mathematical Biology (CEMB), SSSIHL, under the coordination of Dr. Krishna
+  Kiran Vamsi Dasu. Data support was provided by the Manipal Institute of
+  Virology (MIV), Manipal Academy of Higher Education (MAHE), with contributions
+  acknowledged from Prasad Varamballi and Ujwal Shetty (MAHE-MIV). The student
+  software development team comprises Om Pranab Mohanty (4th-year BS,
+  Mathematical Sciences and Computing) and Sai Shivam (3rd-year BS, AI and
+  Computational Biology), both at SSSIHL. The repository includes India-specific
+  and non-India pipelines, sequence quality control, redundancy-aware evaluation,
+  learned classifiers, nearest-neighbour and k-mer baselines, abstention
+  experiments, and a technical report. This is a computational research
+  prototype and is not a clinically validated diagnostic system.
 keywords:
   - dengue virus
   - DENV
