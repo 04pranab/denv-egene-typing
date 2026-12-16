@@ -4,6 +4,8 @@
 
 **Serotype assignment, genotype/lineage exploration and abstention-aware evaluation for complete dengue-virus envelope genes.**
 
+**Project author:** [Om Pranab Mohanty](https://orcid.org/0009-0002-1773-971X)
+
 [India pipeline](denv_india_pipeline/README.md) · [World pipeline](denv_world_pipeline/README.md) · [Full technical report](TECHNICAL_REPORT.md)
 
 This repository evaluates sequence-based dengue virus (DENV) typing from the complete envelope (E) gene. It contains two geographically separated serotype pipelines: an India collection combining GenBank and GISAID records, and a non-India collection built from GISAID EpiArbo records. The project combines reference-guided sequence extraction, duplicate and near-duplicate control, a VQ-VAE representation, a Transformer ensemble, nearest-neighbour and k-mer baselines, group-aware validation, and explicit rules for declining uncertain or out-of-domain inputs.
