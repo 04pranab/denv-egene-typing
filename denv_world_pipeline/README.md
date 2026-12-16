@@ -4,6 +4,8 @@
 
 This directory contains the non-India complete E-gene serotyping workflow and associated cross-dataset, robustness, negative-control, mosaic and genotype/lineage analyses. Run notebooks from this directory.
 
+**Project author:** [Om Pranab Mohanty](https://orcid.org/0009-0002-1773-971X)
+
 ## Scope and workflow
 
 The serotype collection is built from GISAID EpiArbo records after removing records from India. The target is the complete dengue envelope (E) gene: 1,485 bp for DENV-1, DENV-2 and DENV-4, and 1,479 bp for DENV-3. Inputs are padded to 1,485 positions.
